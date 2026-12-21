@@ -1,0 +1,1475 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11703A">
+<title>Tiin Market — Yetkazib berish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Ranglar Tiin Cashback ilovasidan olingan: lib/core/constants/app_colors.dart */
+:root{
+  --brand-1:#11703A; --brand-2:#2AAB55; --brand-3:#59C75A;
+  --brand:#63BF50;          /* AppColors.primary */
+  --accent:#1B8E43;         /* tugmalar: oq matn bilan o'qiladigan yashil */
+  --accent-ink:#11703A;     /* oq fonda yashil matn */
+  --accent-soft:#EAF3E8;    /* mcgpalette0[50] */
+  --accent-soft-2:#E7FCF0;  /* AppColors.lightGreen */
+  --bg:#F6F7F9;             /* AppColors.scaffold */
+  --surface:#FFFFFF;
+  --surface-2:#F3F3F3;      /* AppColors.greyF3 */
+  --input:#F6F6F6;          /* AppColors.inputColor */
+  --text:#1A1A1A;           /* AppColors.dark */
+  --text-2:#5C6168;
+  --muted:#757A83;
+  --line:#EFEFEF;
+  --danger:#D2380C; --danger-soft:#FFF0EC;
+  --warn:#F5B544;
+  --pink:#F9F2EC; --blue:#E9F7FE; --violet:#F0EDFB;
+  --r-sm:12px; --r-md:16px; --r-lg:20px; --r-xl:24px;
+  --shadow:0 4px 14px rgba(0,0,0,.05);
+  --shadow-lg:0 1px 4px rgba(0,0,0,.04),0 12px 24px rgba(0,0,0,.08);
+  --brand-grad:linear-gradient(135deg,var(--brand-1) 0%,var(--brand-2) 55%,var(--brand-3) 100%);
+  --safe-b:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#E7EAEE;color:var(--text);font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none}
+.ic{width:20px;height:20px;flex:none;display:block}
+
+.app{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);position:relative}
+@media (min-width:560px){.app{box-shadow:0 0 0 1px rgba(0,0,0,.04),0 20px 60px -20px rgba(0,0,0,.25)}}
+.screen{min-height:100vh;min-height:100dvh;padding-bottom:calc(112px + var(--safe-b))}
+.pad{padding:0 16px}
+
+/* ---------- Hero (katalog sarlavhasi) ---------- */
+.hero{background:var(--brand-grad);color:#fff;padding:14px 16px 18px;border-radius:0 0 var(--r-xl) var(--r-xl);position:relative;overflow:hidden}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.07);pointer-events:none}
+.hero::before{width:220px;height:220px;right:-70px;top:-90px}
+.hero::after{width:140px;height:140px;left:-50px;bottom:-80px}
+.hero>*{position:relative;z-index:1}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand svg{height:40px;width:61px;display:block}
+.hero-btn{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;position:relative}
+.hero-btn .ic{width:22px;height:22px}
+.badge{position:absolute;top:-4px;right:-4px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--warn);color:#3A2A00;font-size:11px;font-weight:700;display:grid;place-items:center;border:2px solid var(--brand-2)}
+.addr-pill{margin-top:14px;display:flex;align-items:center;gap:10px;width:100%;background:rgba(255,255,255,.16);border-radius:var(--r-md);padding:9px 12px 9px 9px;color:#fff;text-align:left}
+.addr-ic{width:36px;height:36px;border-radius:11px;background:#fff;color:var(--accent);display:grid;place-items:center;flex:none}
+.addr-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.addr-t1{font-size:12px;opacity:.85}
+.addr-t2{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.addr-chev{opacity:.9}
+.search{margin-top:10px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:var(--r-md);padding:0 6px 0 14px;height:48px;color:var(--muted)}
+.search input{border:0;outline:0;flex:1;min-width:0;background:transparent;font-size:16px;color:var(--text);height:100%}
+.search input::placeholder{color:var(--muted)}
+.search-clear{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted)}
+
+/* ---------- Katalog ---------- */
+.active-order{margin:14px 16px 0;display:flex;align-items:center;gap:12px;width:calc(100% - 32px);background:var(--surface);border-radius:var(--r-md);padding:12px;box-shadow:var(--shadow);text-align:left;border:1.5px solid var(--accent-soft)}
+.ao-ic{width:40px;height:40px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.ao-txt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px;color:var(--text-2)}
+.ao-txt b{font-size:14.5px;color:var(--text)}
+.promo{margin:14px 16px 0;display:flex;align-items:center;gap:12px;background:var(--accent-soft-2);border-radius:var(--r-md);padding:12px 14px}
+.promo-ic{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--accent);display:grid;place-items:center;flex:none}
+.promo-t{font-weight:700;font-size:14px;color:var(--accent-ink)}
+.promo-s{font-size:12.5px;color:var(--text-2);margin-top:1px}
+.chips-wrap{position:sticky;top:0;z-index:10;background:var(--bg);padding:12px 0 8px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;height:38px;padding:0 15px;border-radius:999px;background:var(--surface);color:var(--text-2);font-size:13.5px;font-weight:600;border:1px solid var(--line);white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;padding:6px 16px 10px}
+.section-head h2{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.section-head span{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 16px}
+.card{background:var(--surface);border-radius:var(--r-md);padding:10px;display:flex;flex-direction:column;box-shadow:var(--shadow);min-width:0}
+.tile{position:relative;border-radius:var(--r-sm);aspect-ratio:1.25;display:grid;place-items:center;font-size:46px;line-height:1}
+.tile-sut{background:var(--blue)} .tile-non{background:var(--pink)} .tile-ichimlik{background:var(--accent-soft-2)} .tile-konserva{background:var(--violet)}
+.disc{position:absolute;top:8px;left:8px;background:var(--danger);color:#fff;font-size:11.5px;font-weight:700;padding:3px 7px;border-radius:8px;line-height:1.2}
+.pname{font-size:14px;font-weight:600;line-height:1.3;margin-top:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:36px}
+.punit{font-size:12.5px;color:var(--muted);margin-top:2px}
+.prices{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.price{font-weight:700;font-size:15.5px;letter-spacing:-.2px}
+.old{font-size:12.5px;color:var(--muted)}
+.ctl{margin-top:auto}
+.btn-add{width:100%;height:40px;border-radius:var(--r-sm);background:var(--accent-soft);color:var(--accent-ink);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn-add .ic{width:18px;height:18px}
+.stepper{display:flex;align-items:center;justify-content:space-between;height:40px;border-radius:var(--r-sm);background:var(--accent);color:#fff;padding:0 4px}
+.stepper button{width:34px;height:32px;border-radius:9px;display:grid;place-items:center;color:inherit}
+.stepper button .ic{width:18px;height:18px}
+.stepper span{font-weight:700;font-size:14.5px;min-width:30px;text-align:center}
+.stepper.sm{height:36px;width:112px;flex:none;background:var(--surface-2);color:var(--text)}
+.stepper.sm button{width:32px;height:30px}
+.empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:56px 24px;gap:8px}
+.empty-ic{width:88px;height:88px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:40px;margin-bottom:6px}
+.empty h2{font-size:18px}
+.empty p{color:var(--text-2);font-size:14px;max-width:280px}
+.empty .btn{margin-top:10px}
+.grid .empty{grid-column:1/-1;padding:40px 16px}
+
+/* ---------- Tugmalar ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:var(--r-md);font-weight:600;font-size:15.5px;padding:0 20px;height:52px;transition:transform .1s ease,background-color .15s}
+.btn:active:not(:disabled){transform:scale(.985)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 8px 18px -10px rgba(17,112,58,.7)}
+.btn-primary:disabled{background:#E1E5E2;color:#7A817C;box-shadow:none;cursor:not-allowed}
+.btn-secondary{background:var(--accent-soft);color:var(--accent-ink)}
+.btn-ghost{background:var(--surface-2);color:var(--text)}
+.btn-block{width:100%}
+.btn-split{justify-content:space-between}
+.btn-sum{font-weight:700}
+.btn.loading{pointer-events:none;opacity:.85}
+.text-btn{font-weight:600;font-size:14px;color:var(--accent-ink);padding:8px 4px}
+.text-btn.danger{color:var(--danger)}
+.link-btn{display:flex;align-items:center;gap:6px;margin:12px 0;color:var(--accent-ink);font-weight:600;font-size:14px;padding:6px 0}
+.link-btn .ic{width:18px;height:18px}
+.spinner{width:18px;height:18px;border-radius:50%;border:2.5px solid currentColor;border-right-color:transparent;animation:spin .7s linear infinite;flex:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- Pastki panel ---------- */
+.bottombar{position:fixed;left:0;right:0;bottom:0;z-index:30;pointer-events:none}
+.bottombar-inner{max-width:480px;margin:0 auto;padding:12px 16px calc(12px + var(--safe-b));pointer-events:auto}
+.bottombar.solid .bottombar-inner{background:var(--surface);box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+.cartbar .bottombar-inner{background:linear-gradient(to top,var(--bg) 60%,rgba(246,247,249,0))}
+.cartbar-btn{width:100%;height:60px;border-radius:var(--r-lg);background:var(--brand-grad);color:#fff;display:flex;align-items:center;gap:12px;padding:0 14px 0 10px;box-shadow:0 10px 24px -10px rgba(17,112,58,.8);text-align:left;animation:rise .25s ease}
+@keyframes rise{from{transform:translateY(16px);opacity:0}to{transform:none;opacity:1}}
+.cb-ic{position:relative;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.cb-count{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#fff;color:var(--accent-ink);font-size:11.5px;font-weight:700;display:grid;place-items:center}
+.cb-mid{flex:1;display:flex;flex-direction:column;min-width:0}
+.cb-l{font-size:12px;opacity:.9}
+.cb-total{font-weight:700;font-size:16px}
+.cb-go{display:flex;align-items:center;gap:2px;font-weight:600;font-size:14px}
+body.typing .bottombar{display:none}
+
+/* ---------- App bar ---------- */
+.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;height:60px;padding:0 8px;background:var(--bg)}
+.appbar h1{flex:1;font-size:18px;font-weight:700;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.appbar-r{display:flex;align-items:center;padding-right:8px}
+.icon-btn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--text);flex:none}
+.icon-btn:hover{background:rgba(0,0,0,.04)}
+.icon-btn .ic{width:22px;height:22px}
+
+/* ---------- Kartochka / bo'limlar ---------- */
+.box{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
+.box-title{font-size:15.5px;font-weight:700;margin-bottom:12px;letter-spacing:-.1px}
+.box.err{box-shadow:0 0 0 1.5px var(--danger),var(--shadow)}
+.fd{background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow);padding:12px 14px;margin-bottom:12px}
+.fd-row{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--text-2)}
+.fd-row .ic{color:var(--accent)}
+.fd-row b{color:var(--text)}
+.fd-bar{height:6px;border-radius:3px;background:var(--surface-2);margin-top:10px;overflow:hidden}
+.fd-bar i{display:block;height:100%;border-radius:3px;background:var(--brand-grad);transition:width .3s}
+.fd.done .fd-row{color:var(--accent-ink);font-weight:600}
+.clines{padding:4px 14px}
+.cline{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cline:last-child{border-bottom:0}
+.tile.sm{width:60px;height:60px;aspect-ratio:auto;font-size:28px;flex:none}
+.cl-info{flex:1;min-width:0}
+.cl-name{font-size:14px;font-weight:600;line-height:1.3}
+.cl-unit{font-size:12.5px;color:var(--muted)}
+.cl-price{display:flex;gap:6px;align-items:baseline;margin-top:3px;font-size:14px;flex-wrap:wrap}
+.cl-price s{font-size:12px;color:var(--muted)}
+.summary .srow{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--text-2);padding:4px 0}
+.summary .srow.save span:last-child{color:var(--accent-ink);font-weight:600}
+.summary .srow.free span:last-child{color:var(--accent-ink);font-weight:600}
+.summary .srow.total{color:var(--text);font-weight:700;font-size:16.5px;border-top:1px dashed #DCDCDC;margin-top:6px;padding-top:10px}
+.save-pill{margin-top:10px;background:var(--accent-soft-2);color:var(--accent-ink);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;text-align:center}
+
+/* ---------- Checkout ---------- */
+.addr-card{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:var(--r-sm);background:var(--input);padding:12px}
+.addr-card .ai{width:40px;height:40px;border-radius:12px;background:#fff;color:var(--accent);display:grid;place-items:center;flex:none}
+.addr-card .at{flex:1;min-width:0;display:flex;flex-direction:column}
+.addr-card .at b{font-size:14.5px}
+.addr-card .at span{font-size:13px;color:var(--text-2);overflow:hidden;text-overflow:ellipsis}
+.addr-card .chg{font-size:13.5px;font-weight:600;color:var(--accent-ink);flex:none}
+.add-addr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border-radius:var(--r-sm);border:1.5px dashed #BFD8BE;background:var(--accent-soft-2);padding:14px 12px;color:var(--accent-ink)}
+.add-addr .at{flex:1;display:flex;flex-direction:column}
+.add-addr .at span{font-size:13px;color:var(--text-2)}
+.field{margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--text-2);margin-bottom:6px}
+.field .opt{font-weight:400;color:var(--muted)}
+.input{width:100%;height:50px;border-radius:var(--r-sm);border:1.5px solid transparent;background:var(--input);padding:0 14px;font-size:16px;outline:none;transition:border-color .15s,background-color .15s}
+textarea.input{height:auto;min-height:76px;padding:12px 14px;resize:vertical}
+.input:focus{border-color:var(--accent);background:#fff}
+.input::placeholder{color:#9EA3AA}
+.field.err .input{border-color:var(--danger);background:var(--danger-soft)}
+.err-msg{color:var(--danger);font-size:12.5px;font-weight:500;margin-top:6px;display:flex;gap:5px;align-items:center}
+.err-msg .ic{width:15px;height:15px}
+.hint{color:#8A5A00;font-size:12.5px;margin-top:6px;display:flex;gap:5px;align-items:center}
+.hint .ic{width:15px;height:15px}
+.field.err .hint{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.paylist{display:flex;flex-direction:column;gap:8px}
+.payopt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:var(--r-sm);padding:12px}
+.payopt[aria-checked="true"]{border-color:var(--accent);background:var(--accent-soft-2)}
+.payopt:disabled{opacity:.6;cursor:not-allowed}
+.payopt .pi{width:36px;height:36px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;font-size:18px;flex:none}
+.payopt .pl{flex:1;font-weight:600;font-size:14.5px}
+.payopt .soon{font-size:11.5px;font-weight:600;color:var(--text-2);background:var(--surface-2);padding:3px 8px;border-radius:6px}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid #C8CDD2;flex:none;display:grid;place-items:center}
+[aria-checked="true"] .radio{border-color:var(--accent)}
+[aria-checked="true"] .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--accent)}
+.mini-items{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.mini-item{display:flex;align-items:center;gap:10px;font-size:13.5px}
+.mini-item .e{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:16px;flex:none}
+.mini-item .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-item .q{color:var(--muted)}
+.fine{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.5;margin:4px 8px 0}
+
+/* ---------- Xarita ekrani ---------- */
+.screen-map{display:flex;flex-direction:column;height:100vh;height:100dvh;min-height:0;padding-bottom:0;overflow:hidden}
+.map-area{position:relative;flex:1;min-height:240px;background:#E8EDE9}
+#map{position:absolute;top:0;left:0;right:0;bottom:20px}
+.map-top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;gap:8px;padding:12px}
+.fab{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--text);display:grid;place-items:center;box-shadow:var(--shadow-lg);flex:none}
+.fab .ic{width:22px;height:22px}
+.map-search{flex:1;display:flex;align-items:center;background:#fff;border-radius:14px;box-shadow:var(--shadow-lg);height:46px;padding:0 4px 0 14px;min-width:0}
+.map-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:16px;height:100%}
+.map-search button{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--accent)}
+.fab-locate{position:absolute;right:12px;bottom:36px;z-index:5;color:var(--accent)}
+.fab-locate.busy .ic{animation:spin 1s linear infinite}
+.pin{position:absolute;left:50%;top:calc(50% - 10px);z-index:3;pointer-events:none;transform:translate(-50%,-100%);transition:transform .18s ease;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.pin.lift{transform:translate(-50%,calc(-100% - 12px))}
+.pin-shadow{position:absolute;left:50%;top:calc(50% - 10px);z-index:2;width:14px;height:6px;margin:-3px 0 0 -7px;border-radius:50%;background:rgba(0,0,0,.28);pointer-events:none}
+.map-overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(232,237,233,.92);text-align:center;padding:24px;color:var(--text-2);font-size:14px}
+.map-overlay .spinner{width:28px;height:28px;color:var(--accent)}
+.map-card{position:relative;z-index:7;margin-top:-20px;background:#fff;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:18px 16px calc(16px + var(--safe-b));box-shadow:0 -8px 24px rgba(0,0,0,.08)}
+.map-card-t{font-size:12.5px;color:var(--muted);font-weight:500}
+.map-addr{font-size:17px;font-weight:700;margin-top:2px;min-height:24px;letter-spacing:-.2px;display:flex;align-items:center;gap:8px}
+.map-addr.dim{color:var(--muted)}
+.map-sub{font-size:13px;color:var(--text-2);min-height:18px}
+.zone{display:flex;gap:8px;align-items:flex-start;font-size:13px;font-weight:500;border-radius:10px;padding:9px 11px;margin:12px 0}
+.zone .ic{width:18px;height:18px;margin-top:1px}
+.zone.ok{background:var(--accent-soft-2);color:var(--accent-ink)}
+.zone.bad{background:var(--danger-soft);color:var(--danger)}
+.store-mk{width:36px;height:36px;border-radius:50%;background:#fff;border:2px solid var(--accent);display:grid;place-items:center;font-size:18px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+
+/* ---------- Manzil formasi ---------- */
+.seg{display:flex;gap:8px}
+.seg button{flex:1;height:46px;border-radius:var(--r-sm);border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:14px;color:var(--text-2)}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft-2);color:var(--accent-ink)}
+.seg .ic{width:18px;height:18px}
+
+/* ---------- Buyurtma ---------- */
+.status-hero{background:var(--brand-grad);color:#fff;border-radius:var(--r-lg);padding:18px;margin-bottom:12px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 22px -12px rgba(17,112,58,.7)}
+.status-hero.cancelled{background:linear-gradient(135deg,#6B7079,#9AA0A8);box-shadow:none}
+.sh-ic{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.sh-ic .ic{width:28px;height:28px}
+.sh-t{font-size:19px;font-weight:700;letter-spacing:-.3px}
+.sh-s{font-size:13.5px;opacity:.92;margin-top:2px}
+.steps{display:flex;flex-direction:column}
+.step{display:flex;gap:12px}
+.step .rail{display:flex;flex-direction:column;align-items:center;width:24px;flex:none}
+.step .dot{width:24px;height:24px;border-radius:50%;background:var(--surface-2);border:2px solid #DADDE1;display:grid;place-items:center;color:#fff;flex:none}
+.step .dot .ic{width:14px;height:14px;stroke-width:3}
+.step .bar{width:2px;flex:1;min-height:18px;background:#DADDE1;margin:3px 0}
+.step.done .dot{background:var(--accent);border-color:var(--accent)}
+.step.done .bar{background:var(--accent)}
+.step.current .dot{box-shadow:0 0 0 5px var(--accent-soft)}
+.step .sb{padding-bottom:16px;flex:1;min-width:0}
+.step:last-child .sb{padding-bottom:0}
+.step .st{font-weight:600;font-size:14.5px;display:flex;justify-content:space-between;gap:8px}
+.step .st time{font-weight:500;font-size:12.5px;color:var(--muted)}
+.step:not(.done) .st{color:var(--muted)}
+.step .sd{font-size:13px;color:var(--text-2);margin-top:1px}
+.courier{display:flex;align-items:center;gap:12px}
+.courier .cav{width:46px;height:46px;border-radius:50%;background:var(--violet);display:grid;place-items:center;font-size:22px;flex:none}
+.courier .cn{font-weight:700;font-size:14.5px}
+.courier .cp{font-size:13px;color:var(--text-2)}
+.courier .call{margin-left:auto;width:44px;height:44px;border-radius:14px;background:var(--accent-soft);color:var(--accent-ink);display:grid;place-items:center}
+.kv{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:6px 0}
+.kv .ic{color:var(--muted);margin-top:1px;width:18px;height:18px}
+.kv .kvt{flex:1;min-width:0}
+.kv .kvt span{display:block;font-size:13px;color:var(--text-2)}
+.demo-box{border:1.5px dashed #D5D9DD;border-radius:var(--r-md);padding:12px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+.demo-box p{font-size:12.5px;color:var(--muted);text-align:center}
+.order-row{display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;background:var(--surface);border-radius:var(--r-md);box-shadow:var(--shadow);padding:14px;margin-bottom:10px}
+.or-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.or-no{font-weight:700;font-size:15px}
+.or-meta{font-size:13px;color:var(--text-2);display:flex;justify-content:space-between}
+.or-meta b{color:var(--text)}
+.chip-st{font-size:12px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink);white-space:nowrap}
+.chip-st.done{background:var(--surface-2);color:var(--text-2)}
+.chip-st.cancel{background:var(--danger-soft);color:var(--danger)}
+
+/* ---------- Bottom sheet / toast ---------- */
+#sheet-root{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(10,20,15,.45);opacity:0;transition:opacity .2s}
+.sheet{position:relative;width:100%;max-width:480px;max-height:86vh;overflow:auto;background:#fff;border-radius:var(--r-xl) var(--r-xl) 0 0;padding:8px 16px calc(16px + var(--safe-b));transform:translateY(100%);transition:transform .22s ease}
+#sheet-root.open .sheet-backdrop{opacity:1}
+#sheet-root.open .sheet{transform:none}
+.sheet-grab{width:40px;height:4px;border-radius:2px;background:#DADDE1;margin:0 auto 10px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.sheet-head h3{font-size:18px;font-weight:700}
+.sheet p.sheet-text{color:var(--text-2);font-size:14.5px;margin-bottom:16px}
+.sheet-actions{display:flex;gap:10px}
+.sheet-actions .btn{flex:1}
+.btn-danger{background:var(--danger);color:#fff}
+.addr-list{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.addr-row{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:var(--r-sm);padding-right:4px}
+.addr-row.sel{border-color:var(--accent);background:var(--accent-soft-2)}
+.addr-pick{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px;text-align:left}
+.addr-pick .ai{width:38px;height:38px;border-radius:11px;background:var(--surface-2);color:var(--accent);display:grid;place-items:center;flex:none}
+.addr-row.sel .ai{background:#fff}
+.addr-pick .at{flex:1;min-width:0;display:flex;flex-direction:column}
+.addr-pick .at span{font-size:13px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,20px);z-index:80;max-width:min(440px,calc(100% - 32px));background:#1F2622;color:#fff;font-size:14px;font-weight:500;padding:12px 16px;border-radius:14px;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <section class="screen" id="s-catalog"></section>
+  <section class="screen" id="s-cart" hidden></section>
+  <section class="screen" id="s-checkout" hidden></section>
+  <section class="screen screen-map" id="s-map" hidden></section>
+  <section class="screen" id="s-addrform" hidden></section>
+  <section class="screen" id="s-orders" hidden></section>
+  <section class="screen" id="s-order" hidden></section>
+</div>
+<div id="sheet-root" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<template id="logoTpl"><svg role="img" aria-label="Tiin" width="195" height="129" viewBox="0 0 195 129" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M13.4127 122.103C12.5529 123.148 11.3636 123.67 9.84483 123.67C8.44657 123.67 7.37786 123.269 6.63854 122.465C5.9073 121.661 5.53365 120.484 5.51758 118.933L5.51758 110.387H9.00106L9.00106 118.813C9.00106 120.171 9.61983 120.85 10.8573 120.85C12.0386 120.85 12.8502 120.44 13.2921 119.62L13.2921 110.387H16.7877L16.7877 123.429H13.5091L13.4127 122.103ZM23.3386 123.429H19.8431L19.8431 104.915H23.3386L23.3386 123.429ZM25.9601 116.812C25.9601 114.811 26.4342 113.2 27.3824 111.978C28.3386 110.757 29.6243 110.146 31.2396 110.146C32.6699 110.146 33.7829 110.636 34.5784 111.617L34.723 110.387H37.8811V122.995C37.8811 124.137 37.6199 125.129 37.0976 125.973C36.5833 126.816 35.8561 127.459 34.9159 127.901C33.9757 128.343 32.8748 128.564 31.6132 128.564C30.6569 128.564 29.7248 128.371 28.8167 127.985C27.9087 127.608 27.2216 127.118 26.7556 126.515L28.2984 124.393C29.1663 125.366 30.219 125.852 31.4565 125.852C32.3806 125.852 33.0998 125.603 33.6141 125.105C34.1284 124.615 34.3855 123.915 34.3855 123.007V122.308C33.582 123.216 32.5252 123.67 31.2154 123.67C29.6484 123.67 28.3788 123.059 27.4065 121.838C26.4422 120.609 25.9601 118.981 25.9601 116.957V116.812ZM29.4435 117.065C29.4435 118.246 29.6806 119.174 30.1547 119.849C30.6288 120.516 31.2797 120.85 32.1074 120.85C33.1681 120.85 33.9275 120.452 34.3855 119.656V114.172C33.9194 113.377 33.1681 112.979 32.1315 112.979C31.2958 112.979 30.6369 113.32 30.1547 114.003C29.6806 114.686 29.4435 115.707 29.4435 117.065ZM48.6267 122.103C47.7667 123.148 46.5778 123.67 45.0589 123.67C43.6606 123.67 42.5918 123.269 41.8525 122.465C41.1212 121.661 40.7476 120.484 40.7315 118.933V110.387H44.215V118.813C44.215 120.171 44.8338 120.85 46.0715 120.85C47.2524 120.85 48.0643 120.44 48.5059 119.62V110.387H52.0015V123.429H48.7232L48.6267 122.103ZM62.2048 113.654C61.7308 113.589 61.313 113.557 60.9512 113.557C59.6334 113.557 58.7694 114.003 58.3596 114.895V123.429H54.8762V110.387H58.1671L58.2631 111.942C58.9624 110.745 59.9306 110.146 61.1684 110.146C61.554 110.146 61.9157 110.198 62.2533 110.303L62.2048 113.654ZM67.8278 110.387V124.14C67.8278 125.579 67.4458 126.696 66.6824 127.491C65.9193 128.295 64.8184 128.697 63.3798 128.697C62.7771 128.697 62.2025 128.628 61.6563 128.492L61.6563 125.731C62.0742 125.804 62.4395 125.84 62.7528 125.84C63.8058 125.84 64.3323 125.282 64.3323 124.164V110.387H67.8278ZM64.0549 107.012C64.0549 106.49 64.2277 106.06 64.5733 105.722C64.9265 105.385 65.405 105.216 66.0073 105.216C66.6101 105.216 67.0845 105.385 67.4297 105.722C67.7833 106.06 67.9602 106.49 67.9602 107.012C67.9602 107.542 67.7793 107.976 67.418 108.314C67.0643 108.651 66.5939 108.82 66.0073 108.82C65.4207 108.82 64.9467 108.651 64.5854 108.314C64.2317 107.976 64.0549 107.542 64.0549 107.012ZM74.475 123.429H70.9795V110.387H74.475V123.429ZM70.7744 107.012C70.7744 106.49 70.9472 106.06 71.2928 105.722C71.6465 105.385 72.1245 105.216 72.7272 105.216C73.3219 105.216 73.7959 105.385 74.1496 105.722C74.5033 106.06 74.6797 106.49 74.6797 107.012C74.6797 107.542 74.4992 107.976 74.1375 108.314C73.7838 108.651 73.3139 108.82 72.7272 108.82C72.1406 108.82 71.6667 108.651 71.3049 108.314C70.9512 107.976 70.7744 107.542 70.7744 107.012ZM87.2632 110.387L87.3718 111.846C88.2959 110.712 89.5455 110.146 91.1204 110.146C92.8 110.146 93.953 110.809 94.58 112.135C95.4961 110.809 96.8018 110.146 98.4975 110.146C99.9117 110.146 100.964 110.56 101.655 111.387C102.347 112.207 102.692 113.445 102.692 115.1V123.429H99.1963V115.112C99.1963 114.373 99.0518 113.834 98.7627 113.497C98.4732 113.151 97.9629 112.979 97.2318 112.979C96.1869 112.979 95.4638 113.477 95.0621 114.473L95.0742 123.429H91.5908V115.124C91.5908 114.369 91.4418 113.822 91.1447 113.485C90.8471 113.147 90.3413 112.979 89.6258 112.979C88.6375 112.979 87.9225 113.388 87.4804 114.208V123.429H83.997V110.387H87.2632ZM113.185 123.429C113.024 123.116 112.907 122.726 112.835 122.26C111.991 123.2 110.894 123.67 109.544 123.67C108.267 123.67 107.206 123.301 106.362 122.561C105.526 121.822 105.108 120.89 105.108 119.765C105.108 118.383 105.619 117.322 106.639 116.583C107.668 115.843 109.151 115.47 111.087 115.462H112.69V114.714C112.69 114.112 112.533 113.63 112.22 113.268C111.915 112.906 111.429 112.725 110.762 112.725C110.175 112.725 109.713 112.866 109.375 113.147C109.046 113.429 108.881 113.814 108.881 114.304H105.398C105.398 113.549 105.631 112.85 106.097 112.207C106.563 111.564 107.222 111.062 108.074 110.701C108.926 110.331 109.882 110.146 110.942 110.146C112.55 110.146 113.823 110.552 114.764 111.364C115.712 112.167 116.186 113.3 116.186 114.763V120.416C116.194 121.653 116.366 122.589 116.704 123.224V123.429H113.185ZM110.304 121.006C110.818 121.006 111.292 120.894 111.726 120.669C112.16 120.436 112.481 120.127 112.69 119.741V117.499H111.388C109.645 117.499 108.717 118.102 108.604 119.307L108.592 119.512C108.592 119.946 108.745 120.303 109.05 120.584C109.356 120.866 109.774 121.006 110.304 121.006ZM126.437 113.654C125.963 113.589 125.545 113.557 125.184 113.557C123.866 113.557 123.002 114.003 122.592 114.895V123.429H119.109V110.387H122.399L122.496 111.942C123.195 110.745 124.163 110.146 125.401 110.146C125.786 110.146 126.148 110.198 126.485 110.303L126.437 113.654ZM133.109 118.198L131.855 119.452V123.429H128.371V104.915H131.855V115.172L132.53 114.304L135.869 110.387H140.051L135.339 115.823L140.461 123.429H136.459L133.109 118.198ZM147.567 123.67C145.654 123.67 144.095 123.084 142.89 121.91C141.693 120.737 141.094 119.174 141.094 117.221V116.884C141.094 115.574 141.347 114.405 141.853 113.377C142.36 112.34 143.075 111.545 143.999 110.99C144.931 110.427 145.992 110.146 147.181 110.146C148.965 110.146 150.367 110.709 151.388 111.834C152.416 112.959 152.931 114.554 152.931 116.619V118.041H144.625C144.738 118.893 145.076 119.576 145.638 120.09C146.209 120.605 146.928 120.862 147.796 120.862C149.138 120.862 150.186 120.376 150.942 119.403L152.653 121.32C152.131 122.059 151.424 122.637 150.532 123.055C149.64 123.466 148.651 123.67 147.567 123.67ZM147.169 112.966C146.478 112.966 145.915 113.2 145.481 113.666C145.055 114.132 144.783 114.799 144.662 115.667H149.507V115.389C149.491 114.618 149.283 114.023 148.88 113.606C148.479 113.18 147.908 112.966 147.169 112.966ZM159.337 107.181V110.387H161.567V112.943H159.337V119.452C159.337 119.934 159.429 120.279 159.614 120.488C159.799 120.697 160.152 120.802 160.675 120.802C161.06 120.802 161.402 120.773 161.699 120.717V123.357C161.016 123.566 160.313 123.67 159.59 123.67C157.147 123.67 155.901 122.437 155.853 119.97V112.943H153.949V110.387H155.853V107.181H159.337Z" fill="#F38D1E" />
+    <path d="M168.562 94.8941C169.076 94.8941 169.494 94.7527 169.816 94.47C170.137 94.1868 170.304 93.8106 170.317 93.3416H172.93C172.924 94.0485 172.731 94.698 172.351 95.2895C171.972 95.8744 171.452 96.3308 170.789 96.6585C170.134 96.9803 169.407 97.141 168.61 97.141C167.118 97.141 165.942 96.6684 165.081 95.7231C164.219 94.772 163.789 93.4606 163.789 91.7891V91.606C163.789 89.9987 164.216 88.7164 165.071 87.7581C165.926 86.8003 167.099 86.3214 168.591 86.3214C169.896 86.3214 170.94 86.6944 171.725 87.4399C172.515 88.1796 172.917 89.1661 172.93 90.4004H170.317C170.304 89.8605 170.137 89.4233 169.816 89.0889C169.494 88.7483 169.07 88.5781 168.543 88.5781C167.893 88.5781 167.401 88.816 167.067 89.2913C166.739 89.7608 166.575 90.5256 166.575 91.5867V91.8757C166.575 92.9493 166.739 93.7209 167.067 94.1899C167.395 94.6594 167.893 94.8941 168.562 94.8941ZM174.285 91.6347C174.285 90.5997 174.484 89.6773 174.882 88.8672C175.281 88.057 175.853 87.4305 176.599 86.987C177.351 86.5431 178.222 86.3214 179.212 86.3214C180.62 86.3214 181.767 86.7523 182.655 87.6136C183.548 88.4749 184.047 89.645 184.149 91.1235L184.169 91.8371C184.169 93.4381 183.722 94.7236 182.828 95.6944C181.935 96.6585 180.736 97.141 179.232 97.141C177.727 97.141 176.525 96.6585 175.625 95.6944C174.732 94.7303 174.285 93.4188 174.285 91.7599V91.6347ZM177.071 91.8371C177.071 92.8273 177.258 93.5858 177.631 94.1132C178.004 94.6338 178.537 94.8941 179.232 94.8941C179.907 94.8941 180.434 94.6369 180.813 94.1226C181.192 93.6019 181.382 92.7725 181.382 91.6347C181.382 90.6639 181.192 89.9121 180.813 89.3784C180.434 88.8447 179.9 88.5781 179.212 88.5781C178.531 88.5781 178.004 88.8447 177.631 89.3784C177.258 89.9053 177.071 90.7249 177.071 91.8371Z" fill="#49943F" />
+    <path d="M107.944 96.9479L107.944 51.6157H99.8652V38.5995L126.571 36.8042V43.0878C149.012 26.9298 157.615 43.5367 159.111 53.8598V96.9479H140.26V59.0214C138.465 48.429 130.386 51.1668 126.571 53.8598L126.571 96.9479H107.944Z" fill="white" />
+    <path d="M149.093 15.8607C150.22 23.9195 154.242 31.8082 156.848 34.7246C157.837 35.8309 159.579 35.8981 160.675 34.8981C163.723 32.1174 168.483 23.9866 169.913 16.0883C170.432 13.2219 169.787 10.2817 168.355 7.74462C162.567 -2.51295 156.207 -2.70523 150.573 7.90993C149.28 10.3466 148.71 13.1288 149.093 15.8607Z" fill="#47A1D5" />
+    <path d="M174.092 24.3957C168.048 29.8441 163.765 37.5942 162.809 41.387C162.447 42.8257 163.367 44.3068 164.809 44.6546C168.82 45.6217 178.222 45.0104 185.566 41.7711C188.231 40.5955 190.305 38.4136 191.605 35.8065C196.86 25.2659 193.457 19.89 181.508 21.1691C178.765 21.4628 176.141 22.5488 174.092 24.3957Z" fill="#74B62E" stroke="#74B62E" />
+    <path d="M176.436 48.7473C172.161 48.4884 167.865 49.3241 165.539 50.2446C164.16 50.7904 163.651 52.3856 164.463 53.6275C165.891 55.8115 169.168 59.0431 172.889 61.1481C175.425 62.5826 178.486 62.7801 181.246 61.8483C186.84 59.9601 187.794 56.5911 183.673 52.1805C181.79 50.1647 179.189 48.9143 176.436 48.7473Z" fill="#F69024" stroke="#F69024" />
+    <path d="M8.30366 37.702L8.30366 23.7881L28.2767 20.6463L28.2767 37.702H31.643V51.6158H28.2767L28.2767 80.79C30.4311 82.2263 33.3635 81.3883 34.5604 80.79L39.4976 91.562C37.8518 93.5068 32.0918 97.2622 22.2175 96.7236C12.3432 96.185 8.82732 85.8766 8.30366 80.79L8.30366 51.6158H0.000244141L0.000244141 37.702H8.30366Z" fill="white" />
+    <path d="M41.293 80.79L41.293 51.6158H36.8047V37.702L60.3684 35.6822L60.3684 76.9749C60.3684 83.2586 66.3527 81.3883 67.5498 80.79L72.4869 91.562C70.8411 93.5068 65.0812 97.2622 55.2069 96.7236C45.3325 96.185 41.8167 85.8766 41.293 80.79Z" fill="white" />
+    <path d="M73.8335 81.0144V51.8402H69.3452V37.9264L92.909 35.9066V77.1993C92.909 83.483 98.8933 81.6127 100.09 81.0144L105.027 91.7864C103.382 93.7312 97.6217 97.4866 87.7474 96.948C77.8731 96.4094 74.3573 86.101 73.8335 81.0144Z" fill="white" />
+    <path d="M52.739 16.1579H48.2506C43.7887 16.1579 40.1716 19.775 40.1716 24.2369C40.1716 28.6988 43.7887 32.3159 48.2506 32.3159H52.739C57.2009 32.3159 60.818 28.6988 60.818 24.2369C60.818 19.775 57.2009 16.1579 52.739 16.1579Z" fill="#F59121" />
+    <path d="M85.0537 16.1579H80.5653C76.1034 16.1579 72.4863 19.775 72.4863 24.2369C72.4863 28.6988 76.1034 32.3159 80.5653 32.3159H85.0537C89.5156 32.3159 93.1327 28.6988 93.1327 24.2369C93.1327 19.775 89.5156 16.1579 85.0537 16.1579Z" fill="#F59121" />
+    <path d="M171.614 34.8292L172.133 35.7277L172.785 35.351L173.14 35.9659L172.488 36.3427L173.679 38.4061C173.761 38.5473 173.847 38.634 173.939 38.6662C174.031 38.6949 174.149 38.6678 174.292 38.5849C174.388 38.5297 174.479 38.4624 174.563 38.3831L174.934 39.0254C174.775 39.1869 174.608 39.3183 174.433 39.4195C173.795 39.7877 173.273 39.6199 172.867 38.9161L171.658 36.8219L171.05 37.1731L170.695 36.5581L171.303 36.207L170.784 35.3085L171.614 34.8292ZM177.294 37.7677C176.768 38.0714 176.245 38.1529 175.727 38.012C175.209 37.8675 174.791 37.5196 174.473 36.9685L174.414 36.866C174.201 36.497 174.081 36.1271 174.055 35.7564C174.031 35.382 174.1 35.0397 174.265 34.7294C174.428 34.4191 174.669 34.1726 174.985 33.9898C175.489 33.6992 175.97 33.6355 176.428 33.7989C176.889 33.9609 177.289 34.3357 177.629 34.9233L177.822 35.2582L175.406 36.6526C175.608 36.9433 175.849 37.1262 176.129 37.2013C176.411 37.2751 176.688 37.2337 176.959 37.0773C177.34 36.8577 177.56 36.5251 177.622 36.0796L178.316 36.2482C178.296 36.5546 178.197 36.841 178.02 37.1073C177.843 37.37 177.601 37.5902 177.294 37.7677ZM175.366 34.6579C175.138 34.7894 175 34.9757 174.951 35.2166C174.904 35.4563 174.944 35.7296 175.069 36.0367L176.651 35.1234L176.616 35.0619C176.437 34.7946 176.242 34.6278 176.03 34.5615C175.818 34.493 175.596 34.5251 175.366 34.6579ZM181.663 35.154C181.586 35.1044 181.488 35.0078 181.368 34.8642C181.263 35.2923 181.02 35.6168 180.637 35.8377C180.266 36.0521 179.901 36.121 179.545 36.0446C179.188 35.9683 178.919 35.7741 178.739 35.4621C178.511 35.068 178.483 34.6821 178.654 34.3043C178.825 33.9228 179.183 33.5749 179.727 33.2607L180.236 32.9668L180.096 32.7242C179.986 32.5329 179.845 32.4113 179.672 32.3591C179.498 32.3048 179.301 32.3407 179.082 32.467C178.893 32.5761 178.766 32.7134 178.7 32.8787C178.634 33.0418 178.643 33.1962 178.726 33.342L177.897 33.8213C177.779 33.6186 177.738 33.3907 177.77 33.1378C177.802 32.8826 177.905 32.6384 178.077 32.4054C178.251 32.1711 178.48 31.9717 178.766 31.8073C179.198 31.5575 179.606 31.4676 179.99 31.5377C180.372 31.6055 180.68 31.8344 180.915 32.2244L181.877 33.8916C182.069 34.2241 182.269 34.4625 182.477 34.6068L182.511 34.6648L181.663 35.154ZM180.406 35.0828C180.57 34.9881 180.7 34.8595 180.798 34.6969C180.898 34.533 180.945 34.3629 180.941 34.1864L180.538 33.4895L180.091 33.7479C179.783 33.9254 179.583 34.1124 179.49 34.3088C179.397 34.5053 179.407 34.7015 179.52 34.8973C179.612 35.0568 179.738 35.1541 179.898 35.1893C180.059 35.2208 180.228 35.1853 180.406 35.0828ZM181.956 30.0562L182.203 30.4284C182.288 29.9756 182.556 29.619 183.007 29.3586C183.501 29.0733 183.948 29.0671 184.349 29.3399C184.399 28.8067 184.668 28.3994 185.156 28.118C185.563 27.8826 185.931 27.8204 186.26 27.9315C186.59 28.0413 186.884 28.3147 187.143 28.7516L188.545 31.1806L187.715 31.6599L186.327 29.2548C186.191 29.0202 186.041 28.8779 185.875 28.8277C185.709 28.7775 185.508 28.8209 185.271 28.9576C185.082 29.0667 184.957 29.2074 184.895 29.3796C184.835 29.5482 184.828 29.7283 184.875 29.9199L186.342 32.4528L185.511 32.9321L184.107 30.4997C183.845 30.0713 183.497 29.9819 183.064 30.2318C182.732 30.4238 182.574 30.6954 182.592 31.0466L184.138 33.725L183.308 34.2043L181.174 30.5078L181.956 30.0562Z" fill="white" />
+</svg></template>
+
+<script>
+"use strict";
+/* =====================================================================
+   SOZLAMALAR — biznes qoidalari shu yerda (tanishga.md dan olingan)
+   ===================================================================== */
+const CONFIG = {
+  STORE_NAME: "Tiin Market",
+  STORE_BRANCH: "Sayram ko'chasi filiali",
+  STORE_COORDS: [41.328101, 69.321139],
+  RADIUS_KM: 5,
+  DELIVERY_FEE: 10000,
+  FREE_FROM: 150000,
+  ETA: "30–45 daqiqa",            // taxminiy, biznes bilan kelishib olish kerak
+  MAX_QTY: 50,
+  // Kalit faqat localhost va *.invan.uz uchun ruxsat etilgan. Boshqa domenda
+  // xarita avtomatik OpenStreetMap (Leaflet) ga o'tadi.
+  YANDEX_KEY: "92fae3e8-8fc3-4cad-8031-7da3b4b77e04",
+  // Hozirgi kalitda Geocoder ruxsati yo'q (403). Kalitga "HTTP Geocoder" qo'shilsa,
+  // true qiling — manzillar Yandex'dan o'zbekcha keladi. Hozircha OpenStreetMap ishlatiladi.
+  YANDEX_GEOCODER: false,
+  TASHKENT_BOUNDS: [[41.15, 69.05], [41.45, 69.50]],
+};
+
+const PRODUCTS = [
+  {id:1,  name:"Tansiq sut 2.5%",              unit:"1 L",    cat:"sut",      emoji:"🥛", price:14500},
+  {id:2,  name:"Tvorog 5%",                    unit:"400 g",  cat:"sut",      emoji:"🧀", price:21000, oldPrice:25000},
+  {id:3,  name:"Qatiq",                        unit:"900 g",  cat:"sut",      emoji:"🥣", price:9800},
+  {id:4,  name:"Krem-sariyog' 72.5%",          unit:"180 g",  cat:"sut",      emoji:"🧈", price:16500},
+  {id:5,  name:"Oq non",                       unit:"400 g",  cat:"non",      emoji:"🍞", price:4500},
+  {id:6,  name:"Shirin bulochka",              unit:"6 dona", cat:"non",      emoji:"🥐", price:12000, oldPrice:15000},
+  {id:7,  name:"Otmech pechenye",              unit:"350 g",  cat:"non",      emoji:"🍪", price:11200},
+  {id:8,  name:"Coca-Cola",                    unit:"1.5 L",  cat:"ichimlik", emoji:"🥤", price:14000},
+  {id:9,  name:"Mineral suv \"Boshtoshsoy\"",  unit:"1.5 L",  cat:"ichimlik", emoji:"💧", price:6500},
+  {id:10, name:"Apelsin sharbati",             unit:"1 L",    cat:"ichimlik", emoji:"🧃", price:17500, oldPrice:21500},
+  {id:11, name:"Qora choy",                    unit:"100 g",  cat:"ichimlik", emoji:"🍵", price:13500},
+  {id:12, name:"Dimlangan go'sht konserva",    unit:"338 g",  cat:"konserva", emoji:"🥫", price:32000},
+  {id:13, name:"Pomidor pastasi",              unit:"500 g",  cat:"konserva", emoji:"🍅", price:15000, oldPrice:18000},
+  {id:14, name:"Yashil no'xat konserva",       unit:"400 g",  cat:"konserva", emoji:"🥗", price:9900},
+];
+const CATS = [
+  {id:"all",      label:"Hammasi"},
+  {id:"promo",    label:"🔥 Aksiyalar"},
+  {id:"sut",      label:"Sut mahsulotlari"},
+  {id:"non",      label:"Non va pishiriqlar"},
+  {id:"ichimlik", label:"Ichimliklar"},
+  {id:"konserva", label:"Konservalar"},
+];
+const PAYMENTS = [
+  {id:"cash",  icon:"💵", label:"Naqd pul (kuryerga)", enabled:true},
+  {id:"click", icon:"🔵", label:"Click",               enabled:false},
+  {id:"payme", icon:"🟢", label:"Payme",               enabled:false},
+];
+const ADDR_TYPES = {
+  home:  {label:"Uy",     icon:"home"},
+  work:  {label:"Ofis",   icon:"building"},
+  other: {label:"Boshqa", icon:"pin"},
+};
+const STATUSES = [
+  {t:"Qabul qilindi", d:"Buyurtma do'konga yuborildi"},
+  {t:"Yig'ilmoqda",   d:"Do'kon xodimi mahsulotlarni yig'moqda"},
+  {t:"Yo'lda",        d:"Kuryer buyurtmani olib kelmoqda"},
+  {t:"Yetkazildi",    d:"Buyurtma topshirildi. Yoqimli ishtaha!"},
+];
+const IN_APP = new URLSearchParams(location.search).get("device") === "mobile";
+
+/* =====================================================================
+   Yordamchi funksiyalar
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u00A0") + "\u00A0so'm";
+const km = d => d.toFixed(1).replace(".", ",") + " km";
+const pad2 = n => String(n).padStart(2, "0");
+const fmtTime = ts => { const d = new Date(ts); return `${pad2(d.getHours())}:${pad2(d.getMinutes())}`; };
+const fmtDate = ts => { const d = new Date(ts); return `${pad2(d.getDate())}.${pad2(d.getMonth()+1)}.${d.getFullYear()}, ${fmtTime(ts)}`; };
+const norm = s => s.toLowerCase().replace(/[ʻʼ‘’`´]/g, "'");
+const product = id => PRODUCTS.find(p => p.id === Number(id));
+
+function distKm(a, b) {
+  const R = 6371, r = x => x * Math.PI / 180;
+  const dLat = r(b[0] - a[0]), dLng = r(b[1] - a[1]);
+  const h = Math.sin(dLat/2) ** 2 + Math.cos(r(a[0])) * Math.cos(r(b[0])) * Math.sin(dLng/2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+const ICONS = {
+  search:'<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  chevLeft:'<path d="m15 18-6-6 6-6"/>',
+  chevRight:'<path d="m9 18 6-6-6-6"/>',
+  chevDown:'<path d="m6 9 6 6 6-6"/>',
+  pin:'<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  home:'<path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  building:'<path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/>',
+  locate:'<line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/>',
+  bag:'<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+  orders:'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  plus:'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  minus:'<path d="M5 12h14"/>',
+  trash:'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  check:'<path d="M20 6 9 17l-5-5"/>',
+  clock:'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  phone:'<path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>',
+  truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+  wallet:'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>',
+  edit:'<path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/>',
+  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  box:'<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/>',
+  alert:'<circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>',
+  ban:'<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>',
+  map:'<path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z"/><path d="M15 5.764v15"/><path d="M9 3.236v15"/>',
+};
+const ic = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+
+/* =====================================================================
+   Holat (localStorage da saqlanadi — sahifa yangilansa yo'qolmaydi)
+   ===================================================================== */
+const STORAGE_KEY = "tiin-dastavka-v1";
+const state = loadState();
+const ui = {
+  path: null, lastPath: null, cat: "all", query: "", catalogScroll: 0,
+  addrDraft: null, addrFlow: null, triedSubmit: false, placing: false,
+};
+function loadState() {
+  const empty = {cart:{}, addresses:[], selectedAddressId:null, recipient:{name:"", phone:""}, payment:"cash", orders:[]};
+  try {
+    const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (!s || typeof s !== "object") return empty;
+    const merged = {...empty, ...s, recipient:{...empty.recipient, ...(s.recipient || {})}};
+    // eski yoki noto'g'ri ma'lumotlarni tozalash
+    merged.cart = Object.fromEntries(Object.entries(merged.cart || {}).filter(([id, q]) => product(id) && q > 0).map(([id, q]) => [id, Math.min(CONFIG.MAX_QTY, Math.floor(q))]));
+    merged.addresses = Array.isArray(merged.addresses) ? merged.addresses.filter(a => a && Array.isArray(a.coords)) : [];
+    merged.orders = Array.isArray(merged.orders) ? merged.orders : [];
+    if (!merged.addresses.some(a => a.id === merged.selectedAddressId)) merged.selectedAddressId = merged.addresses[0]?.id ?? null;
+    return merged;
+  } catch { return empty; }
+}
+function save() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+
+function cartItems() {
+  return Object.entries(state.cart).filter(([, q]) => q > 0).map(([id, qty]) => ({p: product(id), qty})).filter(i => i.p);
+}
+function totals() {
+  let count = 0, items = 0, full = 0;
+  for (const {p, qty} of cartItems()) { count += qty; items += p.price * qty; full += (p.oldPrice || p.price) * qty; }
+  const fee = items === 0 ? 0 : (items >= CONFIG.FREE_FROM ? 0 : CONFIG.DELIVERY_FEE);
+  return {count, items, full, savings: full - items, fee, total: items + fee};
+}
+function selectedAddress() { return state.addresses.find(a => a.id === state.selectedAddressId) || null; }
+const isActive = o => !o.cancelled && o.status < STATUSES.length - 1;
+function addrDetails(a) {
+  return [a.apt && (a.type === "work" ? `ofis ${a.apt}` : `kv. ${a.apt}`), a.entrance && `${a.entrance}-podyezd`, a.floor && `${a.floor}-qavat`, a.intercom && `domofon ${a.intercom}`].filter(Boolean).join(", ");
+}
+
+function setQty(id, qty) {
+  const p = product(id); if (!p) return;
+  if (qty > CONFIG.MAX_QTY) { toast(`Bitta mahsulotdan ko'pi bilan ${CONFIG.MAX_QTY} ta`); qty = CONFIG.MAX_QTY; }
+  if (qty <= 0) delete state.cart[id]; else state.cart[id] = qty;
+  save();
+}
+
+/* =====================================================================
+   Router (hash asosida)
+   ===================================================================== */
+const SCREENS = ["catalog", "cart", "checkout", "map", "addrform", "orders", "order"];
+function currentPath() { const h = location.hash.replace(/^#/, ""); return h.startsWith("/") ? h : "/"; }
+function matchRoute(path) {
+  if (path === "/") return {name:"catalog"};
+  if (path === "/cart") return {name:"cart"};
+  if (path === "/checkout") return {name:"checkout"};
+  if (path === "/address") return {name:"map"};
+  if (path === "/address/details") return {name:"addrform"};
+  if (path === "/orders") return {name:"orders"};
+  const m = path.match(/^\/order\/([\w-]+)$/);
+  if (m) return {name:"order", param:m[1]};
+  return {name:"catalog"};
+}
+function go(to) {
+  if (ui.addrFlow && to.startsWith("/address")) ui.addrFlow.depth++;
+  location.hash = to;
+}
+function back(parent) {
+  if (ui.lastPath === parent && history.length > 1) {
+    if (ui.addrFlow && ui.path.startsWith("/address")) ui.addrFlow.depth--;
+    history.back();
+  } else {
+    location.replace("#" + parent);
+  }
+}
+function onRoute() {
+  const path = currentPath();
+  const r = matchRoute(path);
+  if (r.name === "checkout" && !cartItems().length) { location.replace("#/cart"); return; }
+  if (r.name === "addrform" && !(ui.addrDraft && ui.addrDraft.coords)) { location.replace("#/address"); return; }
+
+  if (ui.path === "/") ui.catalogScroll = window.scrollY;
+  const prev = ui.path;
+  ui.lastPath = prev; ui.path = path;
+
+  if (!path.startsWith("/address")) { ui.addrFlow = null; ui.addrDraft = null; }
+  if (r.name === "map") {
+    if (!ui.addrFlow) ui.addrFlow = {returnTo: cartItems().length ? "/checkout" : "/", depth: 0};
+    if (!ui.addrDraft) ui.addrDraft = newDraft();
+  }
+  if (r.name === "checkout" && prev === "/cart") ui.triedSubmit = false;
+
+  closeSheet();
+  document.body.classList.remove("typing");
+  SCREENS.forEach(n => { $("#s-" + n).hidden = n !== r.name; });
+  RENDER[r.name](r.param);
+  if (prev !== path) window.scrollTo(0, r.name === "catalog" ? ui.catalogScroll : 0);
+}
+const RENDER = {
+  catalog: renderCatalog, cart: renderCart, checkout: renderCheckout,
+  map: enterMap, addrform: renderAddrForm, orders: renderOrders, order: renderOrder,
+};
+const appbar = (title, parent, right = "") =>
+  `<header class="appbar"><button class="icon-btn" data-act="back" data-parent="${esc(parent)}" aria-label="Orqaga">${ic("chevLeft")}</button><h1>${title}</h1><div class="appbar-r">${right}</div></header>`;
+const emptyHTML = (emoji, title, text, btn = "") =>
+  `<div class="empty"><div class="empty-ic" aria-hidden="true">${emoji}</div><h2>${title}</h2><p>${text}</p>${btn}</div>`;
+
+/* =====================================================================
+   1. Katalog
+   ===================================================================== */
+function mountCatalog() {
+  $("#s-catalog").innerHTML = `
+    <header class="hero">
+      <div class="hero-top">
+        <div class="brand">${$("#logoTpl").innerHTML}</div>
+        <button class="hero-btn" data-act="go" data-to="/orders" aria-label="Buyurtmalarim">${ic("orders")}<span class="badge" id="ordersBadge" hidden></span></button>
+      </div>
+      <button class="addr-pill" data-act="open-addresses" data-return="/">
+        <span class="addr-ic">${ic("pin")}</span>
+        <span class="addr-txt"><span class="addr-t1">Yetkazib berish manzili</span><span class="addr-t2" id="heroAddr">Manzilni tanlang</span></span>
+        ${ic("chevDown", "addr-chev")}
+      </button>
+      <div class="search">
+        ${ic("search")}
+        <input id="search" type="search" placeholder="Mahsulot qidirish" autocomplete="off" enterkeyhint="search" aria-label="Mahsulot qidirish">
+        <button type="button" class="search-clear" data-act="clear-search" aria-label="Qidiruvni tozalash" hidden>${ic("x")}</button>
+      </div>
+    </header>
+    <div id="activeOrder"></div>
+    <div class="promo">
+      <div class="promo-ic">${ic("truck")}</div>
+      <div><div class="promo-t">${fmt(CONFIG.FREE_FROM)}dan bepul yetkazib berish</div>
+      <div class="promo-s">${CONFIG.STORE_BRANCH} · ${CONFIG.RADIUS_KM} km radiusda · ~${CONFIG.ETA}</div></div>
+    </div>
+    <div class="chips-wrap" id="chipsWrap"><div class="chips" id="chips"></div></div>
+    <div class="section-head"><h2 id="gridTitle">Mahsulotlar</h2><span id="gridCount"></span></div>
+    <div class="grid" id="grid"></div>
+    <div class="bottombar cartbar" id="cartbar" hidden><div class="bottombar-inner" id="cartbarInner"></div></div>`;
+  $("#search").addEventListener("input", e => {
+    ui.query = e.target.value;
+    $(".search-clear").hidden = !ui.query;
+    renderGrid();
+  });
+  $("#search").addEventListener("keydown", e => { if (e.key === "Enter") e.target.blur(); });
+}
+function renderCatalog() {
+  const a = selectedAddress();
+  $("#heroAddr").textContent = a ? `${a.label} · ${a.line || "Belgilangan nuqta"}` : "Manzilni tanlang";
+  const active = state.orders.filter(isActive);
+  const b = $("#ordersBadge"); b.hidden = !active.length; b.textContent = active.length;
+  $("#activeOrder").innerHTML = active[0] ? `
+    <button class="active-order" data-act="go" data-to="/order/${esc(active[0].no)}">
+      <span class="ao-ic">${ic("truck")}</span>
+      <span class="ao-txt"><b>Buyurtma ${esc(active[0].no)}</b><span>${STATUSES[active[0].status].t} · ${fmt(active[0].total)}</span></span>
+      ${ic("chevRight")}
+    </button>` : "";
+  renderChips(); renderGrid(); renderCartBar();
+}
+function renderChips() {
+  $("#chips").innerHTML = CATS.map(c =>
+    `<button class="chip" data-act="cat" data-cat="${c.id}" aria-pressed="${c.id === ui.cat}">${c.label}</button>`).join("");
+}
+function filteredProducts() {
+  const q = norm(ui.query.trim());
+  return PRODUCTS.filter(p => {
+    if (q && !norm(p.name).includes(q)) return false;
+    if (ui.cat === "promo") return !!p.oldPrice;
+    return ui.cat === "all" || p.cat === ui.cat;
+  });
+}
+function ctlHTML(p) {
+  const qty = state.cart[p.id] || 0;
+  if (!qty) return `<button class="btn-add" data-act="add" data-id="${p.id}" aria-label="Savatga qo'shish: ${esc(p.name)}">${ic("plus")} Savatga</button>`;
+  return `<div class="stepper">
+    <button data-act="dec" data-id="${p.id}" aria-label="Kamaytirish: ${esc(p.name)}">${ic("minus")}</button>
+    <span aria-live="polite">${qty} ta</span>
+    <button data-act="inc" data-id="${p.id}" aria-label="Ko'paytirish: ${esc(p.name)}">${ic("plus")}</button></div>`;
+}
+function renderGrid() {
+  const items = filteredProducts();
+  const cat = CATS.find(c => c.id === ui.cat);
+  $("#gridTitle").textContent = ui.query.trim() ? "Qidiruv natijalari" : (ui.cat === "all" ? "Barcha mahsulotlar" : cat.label.replace("🔥 ", ""));
+  $("#gridCount").textContent = items.length ? `${items.length} ta` : "";
+  if (!items.length) {
+    $("#grid").innerHTML = emptyHTML("🔍", "Hech narsa topilmadi",
+      ui.query.trim() ? `«${esc(ui.query.trim())}» bo'yicha mahsulot yo'q. Boshqa so'z bilan qidirib ko'ring.` : "Bu bo'limda hozircha mahsulot yo'q.",
+      `<button class="btn btn-secondary" data-act="reset-filters">Barcha mahsulotlarni ko'rish</button>`);
+    return;
+  }
+  $("#grid").innerHTML = items.map(p => {
+    const pct = p.oldPrice ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+    return `<article class="card" data-card="${p.id}">
+      <div class="tile tile-${p.cat}"><span aria-hidden="true">${p.emoji}</span>${pct ? `<span class="disc">−${pct}%</span>` : ""}</div>
+      <div class="pname">${esc(p.name)}</div>
+      <div class="punit">${esc(p.unit)}</div>
+      <div class="prices"><span class="price">${fmt(p.price)}</span>${p.oldPrice ? `<s class="old">${fmt(p.oldPrice)}</s>` : ""}</div>
+      <div class="ctl">${ctlHTML(p)}</div>
+    </article>`;
+  }).join("");
+}
+function updateCard(id, focusAct) {
+  const card = $(`[data-card="${id}"] .ctl`);
+  if (card) {
+    card.innerHTML = ctlHTML(product(id));
+    const f = card.querySelector(`[data-act="${focusAct}"]`) || card.querySelector("button");
+    if (f && document.activeElement === document.body) f.focus({preventScroll: true});
+  }
+  renderCartBar();
+}
+function renderCartBar() {
+  const t = totals();
+  const bar = $("#cartbar");
+  if (!t.count) { bar.hidden = true; return; }
+  const wasHidden = bar.hidden;
+  bar.hidden = false;
+  const html = `<button class="cartbar-btn" data-act="go" data-to="/cart">
+      <span class="cb-ic">${ic("bag")}<span class="cb-count">${t.count}</span></span>
+      <span class="cb-mid"><span class="cb-l">Savatda ${t.count} ta mahsulot</span><span class="cb-total">${fmt(t.items)}</span></span>
+      <span class="cb-go">Savatga ${ic("chevRight")}</span></button>`;
+  if (wasHidden) $("#cartbarInner").innerHTML = html;
+  else {
+    $("#cartbarInner .cb-count").textContent = t.count;
+    $("#cartbarInner .cb-l").textContent = `Savatda ${t.count} ta mahsulot`;
+    $("#cartbarInner .cb-total").textContent = fmt(t.items);
+  }
+}
+
+/* =====================================================================
+   2. Savat
+   ===================================================================== */
+function renderCart() {
+  const items = cartItems();
+  const s = $("#s-cart");
+  if (!items.length) {
+    s.innerHTML = appbar("Savat", "/") + emptyHTML("🛒", "Savatingiz bo'sh", "Katalogdan kerakli mahsulotlarni tanlang — biz uyingizga yetkazib beramiz.",
+      `<button class="btn btn-primary" data-act="back" data-parent="/">Xaridni boshlash</button>`);
+    return;
+  }
+  const t = totals();
+  const left = CONFIG.FREE_FROM - t.items;
+  s.innerHTML = `${appbar("Savat", "/", `<button class="text-btn danger" data-act="clear-cart">Tozalash</button>`)}
+    <div class="pad">
+      <div class="fd ${left <= 0 ? "done" : ""}">
+        <div class="fd-row">${ic("truck")}<span>${left <= 0 ? "Yetkazib berish bepul!" : `Bepul yetkazib berishgacha yana <b>${fmt(left)}</b>`}</span></div>
+        <div class="fd-bar"><i style="width:${Math.min(100, t.items / CONFIG.FREE_FROM * 100)}%"></i></div>
+      </div>
+      <div class="box clines">${items.map(({p, qty}) => `
+        <div class="cline">
+          <div class="tile sm tile-${p.cat}" aria-hidden="true">${p.emoji}</div>
+          <div class="cl-info">
+            <div class="cl-name">${esc(p.name)}</div>
+            <div class="cl-unit">${esc(p.unit)} · ${fmt(p.price)}</div>
+            <div class="cl-price"><b>${fmt(p.price * qty)}</b>${p.oldPrice ? `<s>${fmt(p.oldPrice * qty)}</s>` : ""}</div>
+          </div>
+          <div class="stepper sm">
+            <button data-act="dec" data-id="${p.id}" aria-label="${qty === 1 ? "O'chirish" : "Kamaytirish"}: ${esc(p.name)}">${qty === 1 ? ic("trash") : ic("minus")}</button>
+            <span aria-live="polite">${qty}</span>
+            <button data-act="inc" data-id="${p.id}" aria-label="Ko'paytirish: ${esc(p.name)}">${ic("plus")}</button>
+          </div>
+        </div>`).join("")}
+      </div>
+      <button class="link-btn" data-act="back" data-parent="/">${ic("plus")} Yana mahsulot qo'shish</button>
+      ${summaryHTML(t)}
+    </div>
+    <div class="bottombar solid"><div class="bottombar-inner">
+      <button class="btn btn-primary btn-block btn-split" data-act="go" data-to="/checkout"><span>Rasmiylashtirish</span><span class="btn-sum">${fmt(t.total)}</span></button>
+    </div></div>`;
+}
+function summaryHTML(t) {
+  return `<div class="box summary">
+    <div class="srow"><span>Mahsulotlar (${t.count} ta)</span><span>${fmt(t.full)}</span></div>
+    ${t.savings ? `<div class="srow save"><span>Aksiya chegirmasi</span><span>−${fmt(t.savings)}</span></div>` : ""}
+    <div class="srow ${t.fee ? "" : "free"}"><span>Yetkazib berish</span><span>${t.fee ? fmt(t.fee) : "Bepul"}</span></div>
+    <div class="srow total"><span>Jami</span><span>${fmt(t.total)}</span></div>
+    ${t.savings ? `<div class="save-pill">Aksiyalar hisobiga ${fmt(t.savings)} tejaysiz 🎉</div>` : ""}
+  </div>`;
+}
+
+/* =====================================================================
+   3. Rasmiylashtirish (checkout)
+   ===================================================================== */
+function phoneDigits(v) {
+  v = String(v || "");
+  let d = v.replace(/\D/g, "");
+  if (d.startsWith("998") && (v.trim().startsWith("+") || d.length > 9)) d = d.slice(3);
+  return d.slice(0, 9);
+}
+function formatPhone(v) {
+  const d = phoneDigits(v);
+  if (!d) return "";
+  return "+998 " + [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)].filter(Boolean).join(" ");
+}
+function validateCheckout() {
+  const e = {};
+  if (!selectedAddress()) e.address = "Yetkazib berish manzilini qo'shing";
+  if (state.recipient.name.trim().length < 2) e.name = "Ismingizni kiriting";
+  if (phoneDigits(state.recipient.phone).length !== 9) e.phone = "Telefon raqamini to'liq kiriting";
+  return e;
+}
+const errHTML = msg => msg ? `<div class="err-msg">${ic("alert")}${esc(msg)}</div>` : "";
+function addressCardHTML(a) {
+  const det = addrDetails(a);
+  return `<button class="addr-card" data-act="open-addresses" data-return="/checkout">
+    <span class="ai">${ic(ADDR_TYPES[a.type]?.icon || "pin")}</span>
+    <span class="at"><b>${esc(a.label)}</b><span>${esc(a.line || "Belgilangan nuqta")}</span>${det ? `<span>${esc(det)}</span>` : ""}</span>
+    <span class="chg">O'zgartirish</span></button>`;
+}
+function renderCheckout() {
+  const a = selectedAddress();
+  const t = totals();
+  const e = ui.triedSubmit ? validateCheckout() : {};
+  $("#s-checkout").innerHTML = `${appbar("Rasmiylashtirish", "/cart")}
+    <div class="pad">
+      <section class="box ${e.address ? "err" : ""}" id="sec-address">
+        <h2 class="box-title">Yetkazib berish manzili</h2>
+        ${a ? addressCardHTML(a) : `<button class="add-addr" data-act="open-addresses" data-return="/checkout">
+            ${ic("map")}<span class="at"><b>Manzil qo'shish</b><span>Uy, ofis yoki boshqa joyni xaritada belgilang</span></span>${ic("chevRight")}</button>`}
+        ${errHTML(e.address)}
+      </section>
+      <section class="box">
+        <h2 class="box-title">Qabul qiluvchi</h2>
+        <div class="field ${e.name ? "err" : ""}" id="f-name">
+          <label for="rName">Ism</label>
+          <input class="input" id="rName" data-recipient="name" autocomplete="name" placeholder="Ismingiz" value="${esc(state.recipient.name)}">
+          ${errHTML(e.name)}
+        </div>
+        <div class="field ${e.phone ? "err" : ""}" id="f-phone">
+          <label for="rPhone">Telefon raqami</label>
+          <input class="input" id="rPhone" data-recipient="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67" value="${esc(state.recipient.phone)}">
+          ${errHTML(e.phone)}
+        </div>
+      </section>
+      <section class="box">
+        <h2 class="box-title">To'lov usuli</h2>
+        <div class="paylist" role="radiogroup" aria-label="To'lov usuli">${PAYMENTS.map(pm => `
+          <button class="payopt" role="radio" aria-checked="${state.payment === pm.id}" data-act="pay" data-id="${pm.id}" ${pm.enabled ? "" : "disabled"}>
+            <span class="pi" aria-hidden="true">${pm.icon}</span><span class="pl">${pm.label}</span>
+            ${pm.enabled ? `<span class="radio"></span>` : `<span class="soon">Tez kunda</span>`}
+          </button>`).join("")}
+        </div>
+      </section>
+      <section class="box">
+        <h2 class="box-title">Buyurtma tarkibi</h2>
+        <div class="mini-items">${cartItems().map(({p, qty}) => `
+          <div class="mini-item"><span class="e tile-${p.cat}" aria-hidden="true">${p.emoji}</span><span class="n">${esc(p.name)}</span><span class="q">${qty} × ${fmt(p.price)}</span></div>`).join("")}
+        </div>
+        <div class="summary">
+          <div class="srow"><span>Mahsulotlar (${t.count} ta)</span><span>${fmt(t.full)}</span></div>
+          ${t.savings ? `<div class="srow save"><span>Aksiya chegirmasi</span><span>−${fmt(t.savings)}</span></div>` : ""}
+          <div class="srow ${t.fee ? "" : "free"}"><span>Yetkazib berish</span><span>${t.fee ? fmt(t.fee) : "Bepul"}</span></div>
+          <div class="srow total"><span>Jami</span><span>${fmt(t.total)}</span></div>
+        </div>
+      </section>
+      <p class="fine">Yetkazib berish tashqi kuryer xizmati orqali amalga oshiriladi.<br>Taxminiy vaqt: ${CONFIG.ETA}.</p>
+    </div>
+    <div class="bottombar solid"><div class="bottombar-inner">
+      <button class="btn btn-primary btn-block btn-split ${ui.placing ? "loading" : ""}" data-act="place-order" id="placeBtn">
+        ${ui.placing ? `<span class="spinner"></span><span>Yuborilmoqda…</span><span></span>` : `<span>Buyurtma berish</span><span class="btn-sum">${fmt(t.total)}</span>`}
+      </button>
+    </div></div>`;
+}
+function refreshFieldError(key) {
+  if (!ui.triedSubmit) return;
+  const e = validateCheckout();
+  const f = $("#f-" + key); if (!f) return;
+  f.classList.toggle("err", !!e[key]);
+  f.querySelector(".err-msg")?.remove();
+  if (e[key]) f.insertAdjacentHTML("beforeend", errHTML(e[key]));
+}
+
+function newOrderNo() {
+  let no;
+  do { no = "TM-" + Math.floor(100000 + Math.random() * 900000); } while (state.orders.some(o => o.no === no));
+  return no;
+}
+// Backend tayyor bo'lganda shu funksiya ichida API chaqiriladi.
+function submitOrder(order) {
+  return new Promise(resolve => setTimeout(() => resolve({ok: true, no: order.no}), 700));
+}
+async function placeOrder() {
+  if (ui.placing) return;
+  ui.triedSubmit = true;
+  const e = validateCheckout();
+  if (Object.keys(e).length) {
+    renderCheckout();
+    const first = e.address ? "#sec-address" : e.name ? "#f-name" : "#f-phone";
+    $(first)?.scrollIntoView({behavior: "smooth", block: "center"});
+    if (!e.address) $(first + " input")?.focus({preventScroll: true});
+    return;
+  }
+  const t = totals(), a = selectedAddress();
+  const order = {
+    no: newOrderNo(),
+    createdAt: Date.now(),
+    items: cartItems().map(({p, qty}) => ({id: p.id, name: p.name, unit: p.unit, emoji: p.emoji, cat: p.cat, price: p.price, qty})),
+    itemsFull: t.full, savings: t.savings, fee: t.fee, total: t.total,
+    address: {...a, dist: distKm(CONFIG.STORE_COORDS, a.coords)},
+    recipient: {name: state.recipient.name.trim(), phone: formatPhone(state.recipient.phone)},
+    payment: state.payment, status: 0, times: [Date.now()], cancelled: false,
+  };
+  ui.placing = true; renderCheckout();
+  try {
+    await submitOrder(order);
+  } catch {
+    ui.placing = false; renderCheckout();
+    toast("Buyurtmani yuborib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring.");
+    return;
+  }
+  ui.placing = false;
+  state.orders.unshift(order);
+  state.cart = {};
+  save();
+  location.replace("#/order/" + order.no);
+}
+
+/* =====================================================================
+   4. Manzil: xarita (Yandex → zaxira: OpenStreetMap/Leaflet)
+   ===================================================================== */
+const mapState = {moving: false, coords: null, dist: null, addr: null, resolving: false};
+let mapApi = null, mapInitPromise = null, revTimer = null, revSeq = 0;
+
+function newDraft() {
+  return {id: null, type: "home", coords: null, line: "", city: "", apt: "", entrance: "", floor: "", intercom: "", note: ""};
+}
+function mountMap() {
+  $("#s-map").innerHTML = `
+    <div class="map-area">
+      <div id="map"></div>
+      <div class="pin-shadow" aria-hidden="true"></div>
+      <div class="pin" id="pin" aria-hidden="true">
+        <svg width="44" height="56" viewBox="0 0 44 56"><path d="M22 0C9.85 0 0 9.85 0 22c0 15.5 18.6 31.6 20.1 32.9a2.9 2.9 0 0 0 3.8 0C25.4 53.6 44 37.5 44 22 44 9.85 34.15 0 22 0z" fill="#1B8E43"/><circle cx="22" cy="22" r="9" fill="#fff"/></svg>
+      </div>
+      <div class="map-top">
+        <button class="fab" data-act="back" id="mapBack" aria-label="Orqaga">${ic("chevLeft")}</button>
+        <form class="map-search" id="mapSearch" role="search">
+          <input id="mapSearchInput" type="search" placeholder="Ko'cha, uy yoki mo'ljal" autocomplete="off" enterkeyhint="search" aria-label="Manzilni qidirish">
+          <button type="submit" aria-label="Qidirish">${ic("search")}</button>
+        </form>
+      </div>
+      <button class="fab fab-locate" id="locateBtn" data-act="locate" aria-label="Mening joylashuvim">${ic("locate")}</button>
+      <div class="map-overlay" id="mapLoading"><span class="spinner"></span>Xarita yuklanmoqda…</div>
+      <div class="map-overlay" id="mapError" hidden>
+        <div class="empty-ic" aria-hidden="true">🗺️</div>
+        <div>Xaritani yuklab bo'lmadi. Internet aloqasini tekshirib, qayta urinib ko'ring.</div>
+        <button class="btn btn-primary" data-act="retry-map">Qayta urinish</button>
+      </div>
+    </div>
+    <div class="map-card">
+      <div class="map-card-t">Yetkazib berish manzili</div>
+      <div class="map-addr" id="mapAddr"></div>
+      <div class="map-sub" id="mapSub"></div>
+      <div class="zone" id="mapZone" hidden></div>
+      <button class="btn btn-primary btn-block" id="mapConfirm" data-act="map-confirm" disabled>Shu manzilni tanlash</button>
+    </div>`;
+  $("#mapSearch").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const q = $("#mapSearchInput").value.trim();
+    if (!q || !mapApi) return;
+    $("#mapSearchInput").blur();
+    let c = null;
+    try { c = await geocodeSearch(q); } catch {}
+    if (c) mapApi.setCenter(c, 17, true);
+    else toast("Manzil topilmadi. Xaritani surib, nuqtani o'zingiz belgilang.");
+  });
+}
+
+function loadScript(src, attrs = {}) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src; s.async = true;
+    Object.assign(s, attrs);
+    s.onload = resolve; s.onerror = () => reject(new Error("Yuklanmadi: " + src));
+    document.head.appendChild(s);
+  });
+}
+function withTimeout(p, ms) {
+  return Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), ms))]);
+}
+async function createYandexMap(el) {
+  if (!window.ymaps) await withTimeout(loadScript(`https://api-maps.yandex.ru/2.1/?apikey=${CONFIG.YANDEX_KEY}&lang=uz_UZ`), 9000);
+  if (!window.ymaps) throw new Error("ymaps yo'q");
+  await withTimeout(new Promise((res, rej) => ymaps.ready(res, rej)), 9000);
+  const m = new ymaps.Map(el, {center: CONFIG.STORE_COORDS, zoom: 13, controls: []},
+    {suppressMapOpenBlock: true, yandexMapDisablePoiInteractivity: true, autoFitToViewport: "always"});
+  m.geoObjects.add(new ymaps.Circle([CONFIG.STORE_COORDS, CONFIG.RADIUS_KM * 1000], {},
+    {fillColor: "#1B8E4314", strokeColor: "#1B8E43", strokeOpacity: .6, strokeWidth: 2, interactivityModel: "default#transparent"}));
+  m.geoObjects.add(new ymaps.Placemark(CONFIG.STORE_COORDS, {hintContent: CONFIG.STORE_NAME}, {preset: "islands#greenShoppingCircleIcon"}));
+  m.events.add("actionbegin", onMapMoveStart);
+  m.events.add("boundschange", onMapMoveEnd);
+  return {
+    kind: "yandex",
+    getCenter: () => m.getCenter(),
+    setCenter: (c, z, anim) => m.setCenter(c, z ?? m.getZoom(), anim ? {duration: 300} : {}),
+    refresh: () => m.container.fitToViewport(),
+  };
+}
+async function createLeafletMap(el) {
+  if (!window.L) {
+    await new Promise((resolve, reject) => {
+      const l = document.createElement("link");
+      l.rel = "stylesheet"; l.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      l.integrity = "sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="; l.crossOrigin = "";
+      l.onload = resolve; l.onerror = reject; document.head.appendChild(l);
+    });
+    await withTimeout(loadScript("https://unpkg.com/leaflet@1.9.4/dist/leaflet.js",
+      {integrity: "sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=", crossOrigin: ""}), 12000);
+  }
+  const m = L.map(el, {zoomControl: false}).setView(CONFIG.STORE_COORDS, 13);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom: 19, attribution: "&copy; OpenStreetMap"}).addTo(m);
+  L.circle(CONFIG.STORE_COORDS, {radius: CONFIG.RADIUS_KM * 1000, color: "#1B8E43", weight: 2, opacity: .6, fillColor: "#1B8E43", fillOpacity: .06, interactive: false}).addTo(m);
+  L.marker(CONFIG.STORE_COORDS, {interactive: false, icon: L.divIcon({className: "", html: '<div class="store-mk">🏪</div>', iconSize: [36, 36], iconAnchor: [18, 18]})}).addTo(m);
+  m.on("movestart", onMapMoveStart);
+  m.on("moveend", onMapMoveEnd);
+  return {
+    kind: "leaflet",
+    getCenter: () => { const c = m.getCenter(); return [c.lat, c.lng]; },
+    setCenter: (c, z, anim) => m.setView(c, z ?? m.getZoom(), {animate: !!anim}),
+    refresh: () => m.invalidateSize(),
+  };
+}
+function ensureMap() {
+  if (mapApi) return Promise.resolve(mapApi);
+  if (!mapInitPromise) {
+    const el = $("#map");
+    mapInitPromise = createYandexMap(el)
+      .catch(err => { console.warn("Yandex Maps ishlamadi, OpenStreetMap ga o'tildi:", err); el.innerHTML = ""; return createLeafletMap(el); })
+      .then(api => {
+        mapApi = api;
+        // Pastki karta balandligi o'zgarsa, xarita o'lchami va markazi ham yangilansin —
+        // aks holda igna ko'rsatgan nuqta bilan saqlanadigan koordinata mos kelmaydi.
+        if (window.ResizeObserver) new ResizeObserver(() => mapApi.refresh()).observe(el);
+        return api;
+      })
+      .catch(err => { mapInitPromise = null; throw err; });
+  }
+  return mapInitPromise;
+}
+
+async function reverseGeocode(c) {
+  if (mapApi?.kind === "yandex" && CONFIG.YANDEX_GEOCODER) {
+    try {
+      const r = await ymaps.geocode(c, {results: 1});
+      const g = r.geoObjects.get(0);
+      if (g) return {title: g.properties.get("name"), subtitle: g.properties.get("description") || ""};
+    } catch (e) { console.warn("Yandex geocoder:", e); }
+  }
+  const u = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${c[0]}&lon=${c[1]}&zoom=18&addressdetails=1&accept-language=uz,ru`;
+  const res = await fetch(u);
+  if (!res.ok) throw new Error("nominatim " + res.status);
+  const j = await res.json();
+  const ad = j.address || {};
+  const street = [ad.road || ad.pedestrian || ad.residential || ad.neighbourhood || ad.suburb, ad.house_number].filter(Boolean).join(", ");
+  const title = street || j.name || (j.display_name || "").split(",").slice(0, 2).join(",");
+  const sub = [...new Set([ad.neighbourhood, ad.suburb, ad.district, ad.city || ad.town || ad.state].filter(x => x && !title.includes(x)))];
+  return title ? {title, subtitle: sub.join(", ")} : null;
+}
+async function geocodeSearch(q) {
+  if (mapApi?.kind === "yandex" && CONFIG.YANDEX_GEOCODER) {
+    try {
+      const r = await ymaps.geocode(q, {results: 1, boundedBy: CONFIG.TASHKENT_BOUNDS, strictBounds: true});
+      const g = r.geoObjects.get(0);
+      if (g) return g.geometry.getCoordinates();
+    } catch (e) { console.warn("Yandex geocoder:", e); }
+  }
+  const [[s, w], [n, e]] = CONFIG.TASHKENT_BOUNDS;
+  const u = `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&accept-language=uz,ru&bounded=1&viewbox=${w},${n},${e},${s}&q=${encodeURIComponent(q)}`;
+  const res = await fetch(u);
+  if (!res.ok) return null;
+  const j = await res.json();
+  return j[0] ? [Number(j[0].lat), Number(j[0].lon)] : null;
+}
+
+function onMapMoveStart() {
+  mapState.moving = true;
+  $("#pin").classList.add("lift");
+  $("#mapConfirm").disabled = true;
+}
+function onMapMoveEnd() {
+  if (!mapApi) return;
+  const c = mapApi.getCenter();
+  const same = mapState.coords && Math.abs(c[0] - mapState.coords[0]) < 1e-6 && Math.abs(c[1] - mapState.coords[1]) < 1e-6;
+  mapState.moving = false;
+  $("#pin").classList.remove("lift");
+  // O'lcham o'zgarishi (markaz joyida qolgan) — manzilni qayta so'ramaymiz
+  if (same && (mapState.addr || mapState.resolving)) { updateMapCard(); return; }
+  mapState.coords = c;
+  mapState.dist = distKm(CONFIG.STORE_COORDS, c);
+  mapState.addr = null;
+  mapState.resolving = true;
+  updateMapCard();
+  clearTimeout(revTimer);
+  const seq = ++revSeq;
+  revTimer = setTimeout(async () => {
+    let res = null;
+    try { res = await reverseGeocode(c); } catch (e) { console.warn("Manzilni aniqlab bo'lmadi:", e); }
+    if (seq !== revSeq) return;
+    mapState.resolving = false; mapState.addr = res;
+    updateMapCard();
+  }, 450);
+}
+function updateMapCard() {
+  const addrEl = $("#mapAddr"), subEl = $("#mapSub"), zone = $("#mapZone"), btn = $("#mapConfirm");
+  if (!mapState.coords) {
+    addrEl.className = "map-addr dim"; addrEl.textContent = "Xaritani surib, nuqtani belgilang";
+    subEl.textContent = ""; zone.hidden = true; btn.disabled = true; return;
+  }
+  if (mapState.resolving) {
+    addrEl.className = "map-addr dim"; addrEl.innerHTML = `<span class="spinner"></span>Manzil aniqlanmoqda…`; subEl.textContent = "";
+  } else if (mapState.addr) {
+    addrEl.className = "map-addr"; addrEl.textContent = mapState.addr.title; subEl.textContent = mapState.addr.subtitle;
+  } else {
+    addrEl.className = "map-addr"; addrEl.textContent = "Belgilangan nuqta";
+    subEl.textContent = "Ko'cha va uy raqamini keyingi qadamda kiritasiz";
+  }
+  const ok = mapState.dist <= CONFIG.RADIUS_KM;
+  zone.hidden = false;
+  zone.className = "zone " + (ok ? "ok" : "bad");
+  zone.innerHTML = ok
+    ? `${ic("check")}<span>Yetkazib berish zonasida · do'kondan ${km(mapState.dist)}</span>`
+    : `${ic("ban")}<span>Bu manzil zonadan tashqarida (${km(mapState.dist)}). Hozircha faqat do'kondan ${CONFIG.RADIUS_KM} km radiusda yetkazamiz.</span>`;
+  btn.disabled = mapState.moving || !ok;
+  btn.textContent = ok ? "Shu manzilni tanlash" : "Zonadan tashqarida";
+}
+async function enterMap() {
+  $("#mapBack").dataset.parent = ui.lastPath === "/address/details" ? "/address/details" : (ui.addrFlow?.returnTo || "/");
+  $("#mapSearchInput").value = "";
+  $("#mapError").hidden = true;
+  $("#mapLoading").hidden = !!mapApi;
+  try {
+    await ensureMap();
+  } catch (e) {
+    console.error(e);
+    $("#mapLoading").hidden = true; $("#mapError").hidden = false;
+    return;
+  }
+  $("#mapLoading").hidden = true;
+  mapApi.refresh();
+  const d = ui.addrDraft;
+  if (d?.coords) mapApi.setCenter(d.coords, 17, false);
+  else {
+    mapApi.setCenter(CONFIG.STORE_COORDS, 13, false);
+    if (IN_APP || await geoAllowed()) locate(true);
+  }
+  onMapMoveEnd();
+}
+async function geoAllowed() {
+  try { return (await navigator.permissions.query({name: "geolocation"})).state === "granted"; } catch { return false; }
+}
+function locate(silent) {
+  if (!navigator.geolocation) { if (!silent) toast("Qurilmangiz joylashuvni aniqlashni qo'llab-quvvatlamaydi."); return; }
+  const btn = $("#locateBtn"); btn.classList.add("busy");
+  navigator.geolocation.getCurrentPosition(
+    p => { btn.classList.remove("busy"); if (mapApi && ui.path === "/address") mapApi.setCenter([p.coords.latitude, p.coords.longitude], 17, true); },
+    err => {
+      btn.classList.remove("busy");
+      if (silent) return;
+      toast({
+        1: "Joylashuvga ruxsat berilmagan. Sozlamalardan ruxsat bering yoki xaritani surib belgilang.",
+        2: "Joylashuvni aniqlab bo'lmadi. GPS yoqilganini tekshiring.",
+        3: "Joylashuvni aniqlash uzoq davom etdi. Qayta urinib ko'ring.",
+      }[err.code] || "Joylashuvni aniqlab bo'lmadi.");
+    },
+    {enableHighAccuracy: true, timeout: 12000, maximumAge: 30000});
+}
+function confirmMapPoint() {
+  if (!mapState.coords || mapState.moving || mapState.dist > CONFIG.RADIUS_KM) return;
+  const d = ui.addrDraft;
+  const moved = !d.coords || distKm(d.coords, mapState.coords) > 0.015;
+  d.coords = mapState.coords;
+  if (moved || !d.line) { d.line = mapState.addr?.title || ""; d.city = mapState.addr?.subtitle || ""; }
+  go("/address/details");
+}
+
+/* =====================================================================
+   5. Manzil tafsilotlari (uy / ofis)
+   ===================================================================== */
+function renderAddrForm() {
+  const d = ui.addrDraft;
+  const parent = ui.lastPath === "/address" ? "/address" : (ui.addrFlow?.returnTo || "/checkout");
+  const f = (key, label, ph, extra = "") => `
+    <div class="field"><label for="ad-${key}">${label} <span class="opt">(ixtiyoriy)</span></label>
+    <input class="input" id="ad-${key}" data-draft="${key}" placeholder="${ph}" value="${esc(d[key])}" ${extra}></div>`;
+  $("#s-addrform").innerHTML = `${appbar(d.id ? "Manzilni tahrirlash" : "Manzil tafsilotlari", parent)}
+    <div class="pad">
+      <div class="box">
+        <div class="kv">${ic("pin")}<div class="kvt">${esc(d.line || "Belgilangan nuqta")}<span>${[esc(d.city), "do'kondan " + km(distKm(CONFIG.STORE_COORDS, d.coords))].filter(Boolean).join(" · ")}</span></div></div>
+        <button class="link-btn" style="margin:4px 0 0" data-act="edit-on-map">${ic("map")} Xaritada o'zgartirish</button>
+      </div>
+      <div class="box">
+        <h2 class="box-title">Manzil turi</h2>
+        <div class="seg" role="group" aria-label="Manzil turi">${Object.entries(ADDR_TYPES).map(([k, v]) =>
+          `<button data-act="addr-type" data-type="${k}" aria-pressed="${d.type === k}">${ic(v.icon)}${v.label}</button>`).join("")}</div>
+      </div>
+      <div class="box">
+        <div class="field" id="f-line">
+          <label for="ad-line">Ko'cha va uy raqami</label>
+          <input class="input" id="ad-line" data-draft="line" placeholder="Masalan: Sayram ko'chasi, 12" value="${esc(d.line)}" autocomplete="street-address">
+          <div class="hint" id="lineHint" ${/\d/.test(d.line) ? "hidden" : ""}>${ic("alert")}Uy raqamini ham yozing — kuryer sizni tezroq topadi</div>
+        </div>
+        <div class="row2">
+          ${f("apt", d.type === "work" ? "Ofis" : "Kvartira", "12", 'inputmode="numeric"')}
+          ${f("entrance", "Podyezd", "2", 'inputmode="numeric"')}
+        </div>
+        <div class="row2">
+          ${f("floor", "Qavat", "5", 'inputmode="numeric"')}
+          ${f("intercom", "Domofon", "12K")}
+        </div>
+        <div class="field"><label for="ad-note">Kuryer uchun izoh <span class="opt">(ixtiyoriy)</span></label>
+          <textarea class="input" id="ad-note" data-draft="note" rows="2" placeholder="Mo'ljal, darvoza rangi va h.k.">${esc(d.note)}</textarea></div>
+      </div>
+      ${d.id ? `<button class="btn btn-ghost btn-block" style="color:var(--danger)" data-act="delete-address">${ic("trash")} Manzilni o'chirish</button>` : ""}
+    </div>
+    <div class="bottombar solid"><div class="bottombar-inner">
+      <button class="btn btn-primary btn-block" data-act="save-address">Manzilni saqlash</button>
+    </div></div>`;
+}
+function saveAddress() {
+  const d = ui.addrDraft;
+  d.line = d.line.trim();
+  if (d.line.length < 3) {
+    const f = $("#f-line");
+    f.classList.add("err"); f.querySelector(".err-msg")?.remove();
+    f.insertAdjacentHTML("beforeend", errHTML("Ko'cha va uy raqamini kiriting"));
+    $("#ad-line").focus();
+    return;
+  }
+  const a = {...d, id: d.id || "a" + Date.now(), label: ADDR_TYPES[d.type].label};
+  for (const k of ["apt", "entrance", "floor", "intercom", "note"]) a[k] = String(a[k] || "").trim();
+  const i = state.addresses.findIndex(x => x.id === a.id);
+  if (i >= 0) state.addresses[i] = a; else state.addresses.unshift(a);
+  state.selectedAddressId = a.id;
+  save();
+  toast("Manzil saqlandi");
+  finishAddressFlow();
+}
+async function deleteAddress() {
+  const d = ui.addrDraft;
+  if (!(await confirmSheet("Manzilni o'chirasizmi?", `«${esc(d.line || ADDR_TYPES[d.type].label)}» manzili ro'yxatdan o'chiriladi.`, "O'chirish", true))) return;
+  state.addresses = state.addresses.filter(a => a.id !== d.id);
+  if (state.selectedAddressId === d.id) state.selectedAddressId = state.addresses[0]?.id ?? null;
+  save();
+  finishAddressFlow();
+}
+function finishAddressFlow() {
+  const f = ui.addrFlow;
+  if (f && f.depth > 0) history.go(-f.depth);
+  else location.replace("#" + (f?.returnTo || "/"));
+}
+function startAddressFlow(draft, returnTo) {
+  ui.addrDraft = draft ? {...newDraft(), ...draft} : newDraft();
+  ui.addrFlow = {returnTo, depth: 0};
+  go(ui.addrDraft.coords ? "/address/details" : "/address");
+}
+function openAddressSheet(returnTo) {
+  if (!state.addresses.length) return startAddressFlow(null, returnTo);
+  openSheet(`
+    <div class="sheet-head"><h3>Yetkazib berish manzili</h3><button class="icon-btn" data-act="sheet-close" aria-label="Yopish">${ic("x")}</button></div>
+    <div class="addr-list" role="radiogroup">${state.addresses.map(a => {
+      const sel = a.id === state.selectedAddressId, det = addrDetails(a);
+      return `<div class="addr-row ${sel ? "sel" : ""}">
+        <button class="addr-pick" role="radio" aria-checked="${sel}" data-act="pick-address" data-id="${a.id}">
+          <span class="ai">${ic(ADDR_TYPES[a.type]?.icon || "pin")}</span>
+          <span class="at"><b>${esc(a.label)}</b><span>${esc(a.line || "Belgilangan nuqta")}${det ? " · " + esc(det) : ""}</span></span>
+          <span class="radio"></span>
+        </button>
+        <button class="icon-btn" data-act="edit-address" data-id="${a.id}" data-return="${esc(returnTo)}" aria-label="Tahrirlash: ${esc(a.label)}">${ic("edit")}</button>
+      </div>`;
+    }).join("")}</div>
+    <button class="btn btn-secondary btn-block" data-act="new-address" data-return="${esc(returnTo)}">${ic("plus")} Yangi manzil qo'shish</button>`);
+}
+
+/* =====================================================================
+   6. Buyurtmalar
+   ===================================================================== */
+function statusChip(o) {
+  if (o.cancelled) return `<span class="chip-st cancel">Bekor qilingan</span>`;
+  if (o.status === STATUSES.length - 1) return `<span class="chip-st done">Yetkazildi</span>`;
+  return `<span class="chip-st">${STATUSES[o.status].t}</span>`;
+}
+function renderOrders() {
+  const s = $("#s-orders");
+  if (!state.orders.length) {
+    s.innerHTML = appbar("Buyurtmalarim", "/") + emptyHTML("📦", "Hali buyurtma yo'q", "Birinchi buyurtmangizni bering — u shu yerda ko'rinadi.",
+      `<button class="btn btn-primary" data-act="back" data-parent="/">Xaridni boshlash</button>`);
+    return;
+  }
+  s.innerHTML = appbar("Buyurtmalarim", "/") + `<div class="pad">${state.orders.map(o => `
+    <button class="order-row" data-act="go" data-to="/order/${esc(o.no)}">
+      <span class="or-top"><span class="or-no">${esc(o.no)}</span>${statusChip(o)}</span>
+      <span class="or-meta"><span>${fmtDate(o.createdAt)} · ${o.items.reduce((n, i) => n + i.qty, 0)} ta mahsulot</span><b>${fmt(o.total)}</b></span>
+    </button>`).join("")}</div>`;
+}
+function renderOrder(no) {
+  const o = state.orders.find(x => x.no === no);
+  const s = $("#s-order");
+  if (!o) {
+    s.innerHTML = appbar("Buyurtma", "/orders") + emptyHTML("📦", "Buyurtma topilmadi", "Bu buyurtma ushbu qurilmada saqlanmagan.",
+      `<button class="btn btn-primary" data-act="back" data-parent="/">Bosh sahifa</button>`);
+    return;
+  }
+  const last = STATUSES.length - 1;
+  const delivered = !o.cancelled && o.status === last;
+  const hero = o.cancelled
+    ? {icon: "ban", t: "Buyurtma bekor qilindi", s: fmtDate(o.times[o.times.length - 1] || o.createdAt)}
+    : delivered
+      ? {icon: "check", t: "Buyurtma yetkazildi", s: `${fmtTime(o.times[last])} da topshirildi. Xaridingiz uchun rahmat!`}
+      : {icon: o.status === 2 ? "truck" : o.status === 1 ? "bag" : "check", t: o.status === 0 ? "Buyurtma qabul qilindi!" : STATUSES[o.status].t,
+         s: `Taxminan ${CONFIG.ETA} ichida yetkazamiz`};
+  const a = o.address, det = addrDetails(a);
+  const payLabel = PAYMENTS.find(p => p.id === o.payment)?.label || o.payment;
+  const itemsCount = o.items.reduce((n, i) => n + i.qty, 0);
+  s.innerHTML = `${appbar("Buyurtma " + esc(o.no), "/")}
+    <div class="pad">
+      <div class="status-hero ${o.cancelled ? "cancelled" : ""}">
+        <div class="sh-ic">${ic(hero.icon)}</div>
+        <div><div class="sh-t">${hero.t}</div><div class="sh-s">${hero.s}</div></div>
+      </div>
+      ${o.cancelled ? "" : `<div class="box"><div class="steps">${STATUSES.map((st, i) => `
+        <div class="step ${i <= o.status ? "done" : ""} ${i === o.status && !delivered ? "current" : ""}">
+          <div class="rail"><div class="dot">${i <= o.status ? ic("check") : ""}</div>${i < last ? `<div class="bar"></div>` : ""}</div>
+          <div class="sb"><div class="st">${st.t}${o.times[i] ? `<time>${fmtTime(o.times[i])}</time>` : ""}</div><div class="sd">${st.d}</div></div>
+        </div>`).join("")}</div></div>`}
+      ${!o.cancelled && o.status >= 2 ? `<div class="box courier">
+        <div class="cav" aria-hidden="true">🛵</div>
+        <div><div class="cn">Demo kuryer</div><div class="cp">+998 90 000 00 00 · tashqi kuryer xizmati</div></div>
+        <a class="call" href="tel:+998900000000" aria-label="Kuryerga qo'ng'iroq qilish">${ic("phone")}</a>
+      </div>` : ""}
+      <div class="box">
+        <h2 class="box-title">Yetkazib berish</h2>
+        <div class="kv">${ic(ADDR_TYPES[a.type]?.icon || "pin")}<div class="kvt">${esc(a.label)} · ${esc(a.line || "Belgilangan nuqta")}${det ? `<span>${esc(det)}</span>` : ""}${a.note ? `<span>Izoh: ${esc(a.note)}</span>` : ""}</div></div>
+        <div class="kv">${ic("user")}<div class="kvt">${esc(o.recipient.name)}<span>${esc(o.recipient.phone)}</span></div></div>
+        <div class="kv">${ic("wallet")}<div class="kvt">${esc(payLabel)}</div></div>
+      </div>
+      <div class="box">
+        <h2 class="box-title">Buyurtma tarkibi · ${itemsCount} ta</h2>
+        <div class="mini-items">${o.items.map(i => `
+          <div class="mini-item"><span class="e tile-${i.cat}" aria-hidden="true">${i.emoji}</span><span class="n">${esc(i.name)}</span><span class="q">${i.qty} × ${fmt(i.price)}</span></div>`).join("")}</div>
+        <div class="summary">
+          <div class="srow"><span>Mahsulotlar</span><span>${fmt(o.itemsFull)}</span></div>
+          ${o.savings ? `<div class="srow save"><span>Aksiya chegirmasi</span><span>−${fmt(o.savings)}</span></div>` : ""}
+          <div class="srow ${o.fee ? "" : "free"}"><span>Yetkazib berish</span><span>${o.fee ? fmt(o.fee) : "Bepul"}</span></div>
+          <div class="srow total"><span>Jami</span><span>${fmt(o.total)}</span></div>
+        </div>
+      </div>
+      ${isActive(o) ? `<div class="demo-box">
+        <button class="btn btn-secondary btn-block" data-act="order-next" data-no="${esc(o.no)}">Keyingi holatga o'tkazish (demo)</button>
+        ${o.status === 0 ? `<button class="btn btn-ghost btn-block" style="color:var(--danger)" data-act="order-cancel" data-no="${esc(o.no)}">Buyurtmani bekor qilish</button>` : ""}
+        <p>Demo rejim: haqiqiy tizimda holatlar kuryer xizmatidan avtomatik yangilanadi.</p>
+      </div>` : `<button class="btn btn-primary btn-block" data-act="back" data-parent="/">Yangi xarid</button>`}
+    </div>`;
+}
+
+/* =====================================================================
+   Bottom sheet, tasdiqlash oynasi, toast
+   ===================================================================== */
+let sheetResolve = null, sheetReturnFocus = null;
+function openSheet(html) {
+  const root = $("#sheet-root");
+  sheetReturnFocus = document.activeElement;
+  root.innerHTML = `<div class="sheet-backdrop" data-act="sheet-close"></div><div class="sheet" role="dialog" aria-modal="true"><div class="sheet-grab"></div>${html}</div>`;
+  root.hidden = false;
+  requestAnimationFrame(() => {
+    root.classList.add("open");
+    root.querySelector(".sheet button:not([data-act=sheet-close]), .sheet button")?.focus({preventScroll: true});
+  });
+}
+function closeSheet(result = false) {
+  const root = $("#sheet-root");
+  if (root.hidden) return;
+  root.classList.remove("open");
+  setTimeout(() => { if (!root.classList.contains("open")) { root.hidden = true; root.innerHTML = ""; } }, 220);
+  if (sheetResolve) { const r = sheetResolve; sheetResolve = null; r(result); }
+  if (sheetReturnFocus && document.contains(sheetReturnFocus)) sheetReturnFocus.focus({preventScroll: true});
+  sheetReturnFocus = null;
+}
+function confirmSheet(title, textHTML, okLabel, danger = false) {
+  return new Promise(resolve => {
+    openSheet(`<div class="sheet-head"><h3>${title}</h3></div><p class="sheet-text">${textHTML}</p>
+      <div class="sheet-actions"><button class="btn btn-ghost" data-act="sheet-close">Bekor qilish</button>
+      <button class="btn ${danger ? "btn-danger" : "btn-primary"}" data-act="sheet-ok">${okLabel}</button></div>`);
+    sheetResolve = resolve;
+  });
+}
+let toastTimer = null;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 3200);
+}
+
+/* =====================================================================
+   Hodisalar (event delegation)
+   ===================================================================== */
+const ACTIONS = {
+  go: el => go(el.dataset.to),
+  back: el => back(el.dataset.parent || "/"),
+  add: el => { setQty(el.dataset.id, 1); afterQty(el.dataset.id, "inc"); },
+  inc: el => { setQty(el.dataset.id, (state.cart[el.dataset.id] || 0) + 1); afterQty(el.dataset.id, "inc"); },
+  dec: el => { setQty(el.dataset.id, (state.cart[el.dataset.id] || 0) - 1); afterQty(el.dataset.id, "dec"); },
+  cat: el => {
+    ui.cat = el.dataset.cat; renderChips(); renderGrid();
+    const wrap = $("#chipsWrap");
+    if (window.scrollY > wrap.offsetTop) window.scrollTo({top: wrap.offsetTop, behavior: "smooth"});
+    $(`[data-cat="${ui.cat}"]`)?.scrollIntoView({inline: "center", block: "nearest", behavior: "smooth"});
+  },
+  "clear-search": () => { ui.query = ""; $("#search").value = ""; $(".search-clear").hidden = true; renderGrid(); $("#search").focus(); },
+  "reset-filters": () => { ui.query = ""; ui.cat = "all"; $("#search").value = ""; $(".search-clear").hidden = true; renderChips(); renderGrid(); },
+  "clear-cart": async () => {
+    if (await confirmSheet("Savatni tozalaysizmi?", "Savatdagi barcha mahsulotlar o'chiriladi.", "Tozalash", true)) {
+      state.cart = {}; save(); renderCart();
+    }
+  },
+  "open-addresses": el => openAddressSheet(el.dataset.return || ui.path),
+  "pick-address": el => {
+    state.selectedAddressId = el.dataset.id; save(); closeSheet();
+    RENDER[matchRoute(ui.path).name]();
+  },
+  "edit-address": el => {
+    const a = state.addresses.find(x => x.id === el.dataset.id);
+    closeSheet(); if (a) startAddressFlow(JSON.parse(JSON.stringify(a)), el.dataset.return || ui.path);
+  },
+  "new-address": el => { closeSheet(); startAddressFlow(null, el.dataset.return || ui.path); },
+  locate: () => locate(false),
+  "retry-map": () => enterMap(),
+  "map-confirm": () => confirmMapPoint(),
+  "edit-on-map": () => go("/address"),
+  "addr-type": el => {
+    ui.addrDraft.type = el.dataset.type;
+    document.querySelectorAll("[data-act=addr-type]").forEach(b => b.setAttribute("aria-pressed", b === el));
+    const lbl = $('label[for="ad-apt"]');
+    if (lbl) lbl.firstChild.textContent = (el.dataset.type === "work" ? "Ofis" : "Kvartira") + " ";
+  },
+  "save-address": () => saveAddress(),
+  "delete-address": () => deleteAddress(),
+  pay: el => {
+    state.payment = el.dataset.id; save();
+    document.querySelectorAll("[data-act=pay]").forEach(b => b.setAttribute("aria-checked", b === el));
+  },
+  "place-order": () => placeOrder(),
+  "order-next": el => {
+    const o = state.orders.find(x => x.no === el.dataset.no);
+    if (!o || !isActive(o)) return;
+    o.status++; o.times[o.status] = Date.now(); save(); renderOrder(o.no);
+  },
+  "order-cancel": async el => {
+    const o = state.orders.find(x => x.no === el.dataset.no);
+    if (!o || o.status !== 0) return;
+    if (!(await confirmSheet("Buyurtmani bekor qilasizmi?", `${esc(o.no)} raqamli buyurtma bekor qilinadi.`, "Bekor qilish", true))) return;
+    o.cancelled = true; o.times.push(Date.now()); save(); renderOrder(o.no);
+  },
+  "sheet-close": () => closeSheet(false),
+  "sheet-ok": () => closeSheet(true),
+};
+function afterQty(id, focusAct) {
+  const route = matchRoute(ui.path).name;
+  if (route === "catalog") updateCard(id, focusAct);
+  else if (route === "cart") {
+    const fa = document.activeElement?.dataset?.act;
+    renderCart();
+    const f = $(`#s-cart [data-act="${fa}"][data-id="${id}"]`) || $(`#s-cart [data-id="${id}"]`);
+    f?.focus({preventScroll: true});
+  }
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]");
+  if (!el || el.disabled) return;
+  const fn = ACTIONS[el.dataset.act];
+  if (fn) { e.preventDefault(); fn(el, e); }
+});
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.recipient) {
+    if (t.dataset.recipient === "phone") {
+      const f = formatPhone(t.value);
+      if (f !== t.value) t.value = f;
+    }
+    state.recipient[t.dataset.recipient] = t.value; save();
+    refreshFieldError(t.dataset.recipient);
+  } else if (t.dataset.draft && ui.addrDraft) {
+    ui.addrDraft[t.dataset.draft] = t.value;
+    if (t.dataset.draft === "line") {
+      const f = $("#f-line"); f.classList.remove("err"); f.querySelector(".err-msg")?.remove();
+      $("#lineHint").hidden = /\d/.test(t.value);
+    }
+  }
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(false); });
+// Telefonda klaviatura ochilganda pastki tugma panelini yashiramiz (input ustini yopmasligi uchun)
+if (matchMedia("(pointer:coarse)").matches) {
+  document.addEventListener("focusin", e => { if (e.target.matches("input, textarea")) document.body.classList.add("typing"); });
+  document.addEventListener("focusout", () => setTimeout(() => {
+    if (!document.activeElement?.matches("input, textarea")) document.body.classList.remove("typing");
+  }, 50));
+}
+window.addEventListener("hashchange", onRoute);
+window.addEventListener("storage", e => { if (e.key === STORAGE_KEY) location.reload(); });
+
+mountCatalog();
+mountMap();
+onRoute();
+</script>
+</body>
+</html>
